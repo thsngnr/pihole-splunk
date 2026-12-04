@@ -1,0 +1,15 @@
+[]
+access = read : [ * ], write : [ admin, sc_admin ]
+export = none
+
+[macros]
+export = system
+
+[lookups]
+export = system
+
+[transforms]
+export = system
+
+[savedsearches]
+owner = nobody

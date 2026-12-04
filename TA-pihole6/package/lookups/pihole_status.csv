@@ -1,0 +1,22 @@
+pihole_status,pihole_status_description,pihole_block_reason,action
+UNKNOWN,Unknown status,,allowed
+GRAVITY,Blocked by gravity (subscribed list),gravity,blocked
+FORWARDED,Forwarded to upstream,,allowed
+CACHE,Answered from cache,,allowed
+CACHE_STALE,Answered from stale cache (serve-stale),,allowed
+REGEX,Blocked by regex deny filter,regex,blocked
+DENYLIST,Blocked by exact deny domain,denylist,blocked
+BLACKLIST,Blocked by exact deny domain,denylist,blocked
+EXTERNAL_BLOCKED_IP,Blocked by upstream (known blocking IP),upstream,blocked
+EXTERNAL_BLOCKED_NULL,Blocked by upstream (null address),upstream,blocked
+EXTERNAL_BLOCKED_NXRA,Blocked by upstream (NXDOMAIN with RA unset),upstream,blocked
+EXTERNAL_BLOCKED_EDE15,Blocked by upstream (EDE 15 Blocked),upstream,blocked
+GRAVITY_CNAME,Blocked by gravity during deep CNAME inspection,gravity_cname,blocked
+REGEX_CNAME,Blocked by regex during deep CNAME inspection,regex_cname,blocked
+DENYLIST_CNAME,Blocked by exact deny domain during deep CNAME inspection,denylist_cname,blocked
+BLACKLIST_CNAME,Blocked by exact deny domain during deep CNAME inspection,denylist_cname,blocked
+RETRIED,Retried query,,allowed
+RETRIED_DNSSEC,Retried query due to DNSSEC,,allowed
+IN_PROGRESS,Query in progress,,allowed
+DBBUSY,Blocked because the database was busy,database_busy,blocked
+SPECIAL_DOMAIN,Special domain handled by Pi-hole (e.g. iCloud Private Relay or resolver.arpa),special_domain,blocked

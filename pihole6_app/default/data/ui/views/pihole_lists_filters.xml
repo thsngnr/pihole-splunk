@@ -1,0 +1,377 @@
+<dashboard version="2" theme="light">
+  <label>Lists &amp; Filters</label>
+  <description>Subscribed lists, allow/deny domains and regex filters across Pi-hole servers, and which lists block the most.</description>
+  <definition><![CDATA[
+{
+  "title": "Lists & Filters",
+  "description": "Subscribed lists, allow/deny domains and regex filters across Pi-hole servers, and which lists block the most.",
+  "inputs": {
+    "input_time": {
+      "type": "input.timerange",
+      "title": "Time range",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      }
+    },
+    "input_host": {
+      "type": "input.dropdown",
+      "title": "Pi-hole server",
+      "options": {
+        "items": ">frame(label, value) | prepend(formattedStatics) | objects()",
+        "token": "host",
+        "defaultValue": "*"
+      },
+      "dataSources": {
+        "primary": "ds_hosts"
+      },
+      "context": {
+        "formattedConfig": {
+          "number": {
+            "prefix": ""
+          }
+        },
+        "formattedStatics": ">statics | formatByType(formattedConfig)",
+        "statics": [
+          [
+            "All"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "label": ">primary | seriesByName(\"host\") | renameSeries(\"label\") | formatByType(formattedConfig)",
+        "value": ">primary | seriesByName(\"host\") | renameSeries(\"value\") | formatByType(formattedConfig)"
+      }
+    }
+  },
+  "dataSources": {
+    "ds_hosts": {
+      "type": "ds.search",
+      "name": "Pi-hole hosts",
+      "options": {
+        "query": "| tstats count where `pihole_index` sourcetype=pihole:* by host | fields host | sort host"
+      }
+    },
+    "ds_1": {
+      "type": "ds.search",
+      "name": "Enabled lists",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:list earliest=-24h | dedup host id | where enabled=\"true\" OR enabled=1 | stats count"
+      }
+    },
+    "ds_2": {
+      "type": "ds.search",
+      "name": "Deny domains / regex",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:domain earliest=-24h type=deny | dedup host id | stats count"
+      }
+    },
+    "ds_3": {
+      "type": "ds.search",
+      "name": "Allow domains / regex",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:domain earliest=-24h type=allow | dedup host id | stats count"
+      }
+    },
+    "ds_4": {
+      "type": "ds.search",
+      "name": "Groups",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:group earliest=-24h | dedup host id | stats count"
+      }
+    },
+    "ds_5": {
+      "type": "ds.search",
+      "name": "Lists",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:list | dedup host id | eval date_updated=strftime(date_updated, \"%F %T\") | table host id type address enabled number invalid_domains abp_entries status date_updated comment | sort host type id"
+      }
+    },
+    "ds_6": {
+      "type": "ds.search",
+      "name": "Domains and regex filters",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:domain | dedup host id | eval date_modified=strftime(date_modified, \"%F %T\") | table host type kind domain enabled comment date_modified | sort host type kind"
+      }
+    },
+    "ds_7": {
+      "type": "ds.search",
+      "name": "Blocks per list (gravity)",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" pihole_status IN (GRAVITY, GRAVITY_CNAME) adlist_id=* | stats count as blocked dc(query) as domains by host adlist_id | join type=left host adlist_id [search `pihole_index` sourcetype=pihole:api:list earliest=-7d | dedup host id | rename id as adlist_id | fields host adlist_id address comment] | table host adlist_id address comment blocked domains | sort - blocked"
+      }
+    },
+    "ds_8": {
+      "type": "ds.search",
+      "name": "Blocks per deny domain / regex",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" pihole_status IN (REGEX, DENYLIST, REGEX_CNAME, DENYLIST_CNAME) domainlist_id=* | stats count as blocked dc(query) as domains by host domainlist_id pihole_status | join type=left host domainlist_id [search `pihole_index` sourcetype=pihole:api:domain earliest=-7d | dedup host id | rename id as domainlist_id domain as filter | fields host domainlist_id filter kind] | table host pihole_status filter blocked domains | sort - blocked"
+      }
+    }
+  },
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.singlevalue",
+      "title": "Enabled lists",
+      "dataSources": {
+        "primary": "ds_1"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_2": {
+      "type": "splunk.singlevalue",
+      "title": "Deny domains / regex",
+      "dataSources": {
+        "primary": "ds_2"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_3": {
+      "type": "splunk.singlevalue",
+      "title": "Allow domains / regex",
+      "dataSources": {
+        "primary": "ds_3"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_4": {
+      "type": "splunk.singlevalue",
+      "title": "Groups",
+      "dataSources": {
+        "primary": "ds_4"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_5": {
+      "type": "splunk.table",
+      "title": "Lists",
+      "dataSources": {
+        "primary": "ds_5"
+      },
+      "options": {
+        "count": 15
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_6": {
+      "type": "splunk.table",
+      "title": "Domains and regex filters",
+      "dataSources": {
+        "primary": "ds_6"
+      },
+      "options": {
+        "count": 15
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_7": {
+      "type": "splunk.table",
+      "title": "Blocks per list (gravity)",
+      "dataSources": {
+        "primary": "ds_7"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_8": {
+      "type": "splunk.table",
+      "title": "Blocks per deny domain / regex",
+      "dataSources": {
+        "primary": "ds_8"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    }
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "earliest": "$global_time.earliest$",
+            "latest": "$global_time.latest$"
+          }
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "grid",
+    "options": {
+      "width": 1440,
+      "height": 1460
+    },
+    "structure": [
+      {
+        "item": "viz_1",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 120
+        }
+      },
+      {
+        "item": "viz_2",
+        "type": "block",
+        "position": {
+          "x": 360,
+          "y": 0,
+          "w": 360,
+          "h": 120
+        }
+      },
+      {
+        "item": "viz_3",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 0,
+          "w": 360,
+          "h": 120
+        }
+      },
+      {
+        "item": "viz_4",
+        "type": "block",
+        "position": {
+          "x": 1080,
+          "y": 0,
+          "w": 360,
+          "h": 120
+        }
+      },
+      {
+        "item": "viz_5",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 120,
+          "w": 1440,
+          "h": 460
+        }
+      },
+      {
+        "item": "viz_6",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 580,
+          "w": 1440,
+          "h": 460
+        }
+      },
+      {
+        "item": "viz_7",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 1040,
+          "w": 720,
+          "h": 420
+        }
+      },
+      {
+        "item": "viz_8",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 1040,
+          "w": 720,
+          "h": 420
+        }
+      }
+    ],
+    "globalInputs": [
+      "input_time",
+      "input_host"
+    ]
+  }
+}
+  ]]></definition>
+  <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+  ]]></meta>
+</dashboard>

@@ -1,0 +1,16 @@
+<nav search_view="search" color="#96C11F">
+  <view name="pihole_overview" default="true" />
+  <view name="pihole_query_explorer" />
+  <view name="pihole_client_activity" />
+  <collection label="Pi-hole">
+    <view name="pihole_server_health" />
+    <view name="pihole_lists_filters" />
+    <view name="pihole_dhcp_devices" />
+    <view name="pihole_data_check" />
+  </collection>
+  <view name="search" />
+  <collection label="Alerts &amp; Reports">
+    <a href="/manager/pihole6_app/saved/searches?app=pihole6_app&amp;count=100&amp;search=Pi-hole">Saved searches</a>
+    <a href="/manager/pihole6_app/admin/macros?app=pihole6_app&amp;ns=pihole6_app&amp;count=100">Macros</a>
+  </collection>
+</nav>

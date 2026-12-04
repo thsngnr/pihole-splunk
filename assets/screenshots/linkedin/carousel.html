@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page { size: 1920px 1080px; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background: #0f1419; color: #e6edf3 }
+.page { width: 1920px; height: 1080px; padding: 50px 60px; display: flex; flex-direction: column; page-break-after: always; position: relative; overflow: hidden }
+.brand { display: flex; align-items: center; gap: 18px; color: #8b949e; font-size: 26px }
+.brand img { width: 46px }
+h1 { font-size: 84px; line-height: 1.08; margin-top: 60px; font-weight: 800 }
+h2 { font-size: 50px; line-height: 1.1; margin-top: 26px; font-weight: 800 }
+.accent { color: #3ecf6e } .red { color: #f0565e }
+p.lead { font-size: 30px; line-height: 1.4; color: #c9d1d9; margin-top: 18px; max-width: 1700px }
+.shot { width: 1640px; align-self: center; margin-top: 26px; border-radius: 18px; overflow: hidden; border: 2px solid #30363d; box-shadow: 0 20px 60px rgba(0,0,0,.5) }
+.shot img { width: 100%; display: block }
+ul { margin-top: 40px; list-style: none }
+li { font-size: 32px; line-height: 1.4; color: #c9d1d9; padding-left: 44px; position: relative; margin-bottom: 20px }
+li:before { content: ""; position: absolute; left: 0; top: 14px; width: 18px; height: 18px; border-radius: 50%; background: #3ecf6e }
+.foot { margin-top: auto; display: flex; justify-content: space-between; color: #8b949e; font-size: 24px }
+.biglogo { width: 380px; position: absolute; right: 140px; bottom: 200px; opacity: .95 }
+.card { margin-top: 28px; max-width: 1300px; background: #161b22; border: 2px solid #30363d; border-radius: 18px; padding: 34px 38px }
+.card .t { font-size: 38px; font-weight: 800 } .card .u { font-size: 30px; color: #58a6ff; margin-top: 10px } .card .d { font-size: 27px; color: #8b949e; margin-top: 12px; line-height: 1.35 }
+</style></head><body>
+
+<div class="page">
+ <div class="brand"><img src="logo.png">Splunkbase · Pi-hole v6</div>
+ <h1>Pi-hole v6 için<br>Splunk add-on ve app</h1>
+ <p class="lead" style="max-width:1300px">Pi-hole v6 REST API ve log formatları değişti, Splunkbase'deki önceki Pi-hole uygulamaları arşivlendi. Bu iki paket Pi-hole v6 verisini toplayıp güncel CIM data model'lerine eşliyor.</p>
+ <ul><li>Pi-hole v6 REST API + log dosyaları</li><li>CIM Network_Resolution & Network_Sessions</li><li>7 Dashboard Studio panosu, alarm şablonları</li><li>Splunk 10.2+ ve Splunk Cloud</li></ul>
+ <img class="biglogo" src="logo.png">
+ <div class="foot"><span>MIT lisansı</span><span>1 / 6</span></div>
+</div>
+
+<div class="page">
+ <div class="brand"><img src="logo.png">Pi-hole Insights for Splunk</div>
+ <h2>Overview</h2>
+ <p class="lead">Sorgu ve engelleme sayıları, aktif istemciler, sorgu tipleri, en çok sorgulanan ve engellenen domainler, istemciler.</p>
+ <div class="shot"><img src="1_overview.jpg"></div>
+ <div class="foot"><span>Pi-hole Insights for Splunk</span><span>2 / 6</span></div>
+</div>
+
+<div class="page">
+ <div class="brand"><img src="logo.png">Pi-hole Insights for Splunk</div>
+ <h2>Query Explorer</h2>
+ <p class="lead">Tek tek DNS sorguları; domain, istemci, sonuç, kayıt tipi, Pi-hole durumu ve reply code filtreleri. Görselde son 24 saatte engellenen sorgular.</p>
+ <div class="shot"><img src="2_blocked_queries.jpg"></div>
+ <div class="foot"><span>Pi-hole Insights for Splunk</span><span>3 / 6</span></div>
+</div>
+
+<div class="page">
+ <div class="brand"><img src="logo.png">Pi-hole Insights for Splunk</div>
+ <h2>Server Health</h2>
+ <p class="lead">Sürümler ve güncellemeler, blocking durumu, gravity boyutu ve yaşı, CPU, bellek, sıcaklık, upstream'ler ve FTL mesajları.</p>
+ <div class="shot"><img src="3_server_health.jpg"></div>
+ <div class="foot"><span>Pi-hole Insights for Splunk</span><span>4 / 6</span></div>
+</div>
+
+<div class="page">
+ <div class="brand"><img src="logo.png">Pi-hole Technology Add-on for Splunk</div>
+ <h2>CIM Network_Resolution</h2>
+ <p class="lead">DNS sorguları CIM Network_Resolution, DHCP olayları Network_Sessions modeline eşleniyor. Enterprise Security ve ES Content Update DNS kuralları bu alanları kullanıyor.</p>
+ <div class="shot"><img src="4_cim_network_resolution.jpg"></div>
+ <div class="foot"><span>Pi-hole Technology Add-on for Splunk</span><span>5 / 6</span></div>
+</div>
+
+<div class="page">
+ <div class="brand"><img src="logo.png">Splunkbase</div>
+ <h2>Splunkbase</h2>
+ <div class="card"><div class="t">Pi-hole Technology Add-on for Splunk</div><div class="u">splunkbase.splunk.com/app/10390</div><div class="d">Veri toplama ve CIM normalizasyonu: REST API (app password) ve log dosyaları, DNS + DHCP.</div></div>
+ <div class="card"><div class="t">Pi-hole Insights for Splunk</div><div class="u">splunkbase.splunk.com/app/10391</div><div class="d">Dashboard'lar ve alarm şablonları: overview, query explorer, client activity, server health, listeler, DHCP.</div></div>
+ 
+ <img class="biglogo" src="logo.png" style="width:300px;bottom:180px">
+ <div class="foot"><span>Tahsin Güner</span><span>6 / 6</span></div>
+</div>
+</body></html>

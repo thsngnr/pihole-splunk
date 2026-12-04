@@ -1,0 +1,864 @@
+Nov 13 12:16:19 dnsmasq-dhcp[2115]: DHCP, IP range 192.168.50.100 -- 192.168.50.199, lease time 1d
+Nov 13 12:16:19 dnsmasq-dhcp[2115]: DHCPv6, IP range fd00:50::100 -- fd00:50::1ff, lease time 1d
+Nov 13 12:16:19 dnsmasq-dhcp[2115]: DHCP packet received on wlan0 which has no address
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1233585164 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1233585164 client provides name: sonos-kitchen
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1275201366 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1275201366 client provides name: echo-dot
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1233585164 DHCPDISCOVER(eth0) 02:50:a0:13:bf:c1
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1275201366 DHCPDISCOVER(eth0) 02:50:a0:16:2e:d2
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1233585164 tags: eth0
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1233585164 DHCPOFFER(eth0) 192.168.50.119 02:50:a0:13:bf:c1
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1233585164 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1233585164 next server: 192.168.50.2
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1233585164 sent size:  1 option: 53 message-type  2
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1233585164 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1233585164 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1233585164 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1233585164 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1275201366 tags: eth0
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1275201366 DHCPOFFER(eth0) 192.168.50.122 02:50:a0:16:2e:d2
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1275201366 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1275201366 next server: 192.168.50.2
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1275201366 sent size:  1 option: 53 message-type  2
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1275201366 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1275201366 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1275201366 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1275201366 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1233585164 DHCPREQUEST(eth0) 192.168.50.119 02:50:a0:13:bf:c1
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1275201366 DHCPREQUEST(eth0) 192.168.50.122 02:50:a0:16:2e:d2
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1233585164 DHCPACK(eth0) 192.168.50.119 02:50:a0:13:bf:c1 sonos-kitchen
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1233585164 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1275201366 DHCPACK(eth0) 192.168.50.122 02:50:a0:16:2e:d2 echo-dot
+Nov 13 12:17:19 dnsmasq-dhcp[2115]: 1275201366 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:17:19 dnsmasq[2115]: DHCP sonos-kitchen is 192.168.50.119
+Nov 13 12:17:19 dnsmasq[2115]: DHCP echo-dot is 192.168.50.122
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 vendor class: android-dhcp-14
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 client provides name: guest-phone
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 DHCPDISCOVER(eth0) 02:50:a0:17:53:2d
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 tags: eth0
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 DHCPOFFER(eth0) 192.168.50.123 02:50:a0:17:53:2d
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 next server: 192.168.50.2
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 sent size:  1 option: 53 message-type  2
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 DHCPREQUEST(eth0) 192.168.50.123 02:50:a0:17:53:2d
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 DHCPACK(eth0) 192.168.50.123 02:50:a0:17:53:2d guest-phone
+Nov 13 12:21:19 dnsmasq-dhcp[2115]: 1291498045 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:21:19 dnsmasq[2115]: DHCP guest-phone is 192.168.50.123
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 vendor class: udhcp 1.30.1
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 client provides name: roborock-s8
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 vendor class: MSFT 5.0
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 client provides name: xbox
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 DHCPDISCOVER(eth0) 02:50:a0:08:28:d8
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 DHCPDISCOVER(eth0) 02:50:a0:0d:e1:9f
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 tags: eth0
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 DHCPOFFER(eth0) 192.168.50.108 02:50:a0:08:28:d8
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 next server: 192.168.50.2
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 sent size:  1 option: 53 message-type  2
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 tags: eth0
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 DHCPOFFER(eth0) 192.168.50.113 02:50:a0:0d:e1:9f
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 next server: 192.168.50.2
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 sent size:  1 option: 53 message-type  2
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 DHCPREQUEST(eth0) 192.168.50.108 02:50:a0:08:28:d8
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 DHCPREQUEST(eth0) 192.168.50.113 02:50:a0:0d:e1:9f
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 DHCPACK(eth0) 192.168.50.108 02:50:a0:08:28:d8 roborock-s8
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1100978167 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 DHCPACK(eth0) 192.168.50.113 02:50:a0:0d:e1:9f xbox
+Nov 13 12:22:19 dnsmasq-dhcp[2115]: 1155513034 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:22:19 dnsmasq[2115]: DHCP roborock-s8 is 192.168.50.108
+Nov 13 12:22:19 dnsmasq[2115]: DHCP xbox is 192.168.50.113
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 vendor class: dhcpcd-9.4.1:Linux-6.1
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 client provides name: raspberrypi
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 DHCPDISCOVER(eth0) 02:50:a0:0b:97:e9
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: DHCPDISCOVER(eth0) 02:50:a0:12:9a:66
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 tags: eth0
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 DHCPOFFER(eth0) 192.168.50.111 02:50:a0:0b:97:e9
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 next server: 192.168.50.2
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 sent size:  1 option: 53 message-type  2
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: DHCPOFFER(eth0) 192.168.50.118 02:50:a0:12:9a:66
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 DHCPREQUEST(eth0) 192.168.50.111 02:50:a0:0b:97:e9
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.118 02:50:a0:12:9a:66
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 DHCPACK(eth0) 192.168.50.111 02:50:a0:0b:97:e9 raspberrypi
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: 1136751818 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:24:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.118 02:50:a0:12:9a:66 kindle
+Nov 13 12:24:19 dnsmasq[2115]: DHCP raspberrypi is 192.168.50.111
+Nov 13 12:24:19 dnsmasq[2115]: DHCP kindle is 192.168.50.118
+Nov 13 12:25:19 dnsmasq-dhcp[2115]: DHCPDISCOVER(eth0) 02:50:a0:0f:2b:55
+Nov 13 12:25:19 dnsmasq-dhcp[2115]: DHCPOFFER(eth0) 192.168.50.115 02:50:a0:0f:2b:55
+Nov 13 12:25:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.115 02:50:a0:0f:2b:55
+Nov 13 12:25:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.115 02:50:a0:0f:2b:55 shelly-plug-2
+Nov 13 12:25:19 dnsmasq[2115]: DHCP shelly-plug-2 is 192.168.50.115
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 vendor class: android-dhcp-15
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 client provides name: Pixel-8
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 vendor class: android-dhcp-12
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 client provides name: chromecast
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 DHCPDISCOVER(eth0) 02:50:a0:04:94:6c
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 DHCPDISCOVER(eth0) 02:50:a0:14:e4:1c
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 tags: eth0
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 DHCPOFFER(eth0) 192.168.50.104 02:50:a0:04:94:6c
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 next server: 192.168.50.2
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 sent size:  1 option: 53 message-type  2
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 tags: eth0
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 DHCPOFFER(eth0) 192.168.50.120 02:50:a0:14:e4:1c
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 next server: 192.168.50.2
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 sent size:  1 option: 53 message-type  2
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 DHCPREQUEST(eth0) 192.168.50.104 02:50:a0:04:94:6c
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 DHCPREQUEST(eth0) 192.168.50.120 02:50:a0:14:e4:1c
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 DHCPACK(eth0) 192.168.50.104 02:50:a0:04:94:6c Pixel-8
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1063908284 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 DHCPACK(eth0) 192.168.50.120 02:50:a0:14:e4:1c chromecast
+Nov 13 12:26:19 dnsmasq-dhcp[2115]: 1249834153 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:26:19 dnsmasq[2115]: DHCP Pixel-8 is 192.168.50.104
+Nov 13 12:26:19 dnsmasq[2115]: DHCP chromecast is 192.168.50.120
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1010318513 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1010318513 client provides name: iphone-mehmet
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 vendor class: ESP32
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 client provides name: shelly-plug-1
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1010318513 DHCPDISCOVER(eth0) 02:50:a0:01:25:5b
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 DHCPDISCOVER(eth0) 02:50:a0:0e:06:fa
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1010318513 tags: eth0
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1010318513 DHCPOFFER(eth0) 192.168.50.101 02:50:a0:01:25:5b
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1010318513 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1010318513 next server: 192.168.50.2
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1010318513 sent size:  1 option: 53 message-type  2
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1010318513 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1010318513 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1010318513 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1010318513 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 tags: eth0
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 DHCPOFFER(eth0) 192.168.50.114 02:50:a0:0e:06:fa
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 next server: 192.168.50.2
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 sent size:  1 option: 53 message-type  2
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1010318513 DHCPREQUEST(eth0) 192.168.50.101 02:50:a0:01:25:5b
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 DHCPREQUEST(eth0) 192.168.50.114 02:50:a0:0e:06:fa
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1010318513 DHCPACK(eth0) 192.168.50.101 02:50:a0:01:25:5b iphone-mehmet
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1010318513 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 DHCPACK(eth0) 192.168.50.114 02:50:a0:0e:06:fa shelly-plug-1
+Nov 13 12:27:19 dnsmasq-dhcp[2115]: 1173913079 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:27:19 dnsmasq[2115]: DHCP iphone-mehmet is 192.168.50.101
+Nov 13 12:27:19 dnsmasq[2115]: DHCP shelly-plug-1 is 192.168.50.114
+Nov 13 12:28:19 dnsmasq-dhcp[2115]: DHCPDISCOVER(eth0) 02:50:a0:09:4d:33
+Nov 13 12:28:19 dnsmasq-dhcp[2115]: DHCPOFFER(eth0) 192.168.50.109 02:50:a0:09:4d:33
+Nov 13 12:28:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.109 02:50:a0:09:4d:33
+Nov 13 12:28:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.109 02:50:a0:09:4d:33 hue-bridge
+Nov 13 12:28:19 dnsmasq[2115]: DHCP hue-bridge is 192.168.50.109
+Nov 13 12:29:19 dnsmasq-dhcp[2115]: 1071320772 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:29:19 dnsmasq-dhcp[2115]: 1071320772 client provides name: macbook-pro
+Nov 13 12:29:19 dnsmasq-dhcp[2115]: 1071320772 DHCPDISCOVER(eth0) 02:50:a0:05:b9:c7
+Nov 13 12:29:19 dnsmasq-dhcp[2115]: 1071320772 tags: eth0
+Nov 13 12:29:19 dnsmasq-dhcp[2115]: 1071320772 DHCPOFFER(eth0) 192.168.50.105 02:50:a0:05:b9:c7
+Nov 13 12:29:19 dnsmasq-dhcp[2115]: 1071320772 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:29:19 dnsmasq-dhcp[2115]: 1071320772 next server: 192.168.50.2
+Nov 13 12:29:19 dnsmasq-dhcp[2115]: 1071320772 sent size:  1 option: 53 message-type  2
+Nov 13 12:29:19 dnsmasq-dhcp[2115]: 1071320772 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:29:19 dnsmasq-dhcp[2115]: 1071320772 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:29:19 dnsmasq-dhcp[2115]: 1071320772 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:29:19 dnsmasq-dhcp[2115]: 1071320772 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:29:19 dnsmasq-dhcp[2115]: 1071320772 DHCPREQUEST(eth0) 192.168.50.105 02:50:a0:05:b9:c7
+Nov 13 12:29:19 dnsmasq-dhcp[2115]: 1071320772 DHCPACK(eth0) 192.168.50.105 02:50:a0:05:b9:c7 macbook-pro
+Nov 13 12:29:19 dnsmasq-dhcp[2115]: 1071320772 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:29:19 dnsmasq[2115]: DHCP macbook-pro is 192.168.50.105
+Nov 13 12:34:19 dnsmasq-dhcp[2115]: DHCPDISCOVER(eth0) 02:50:a0:06:de:22
+Nov 13 12:34:19 dnsmasq-dhcp[2115]: DHCPDISCOVER(eth0) 02:50:a0:18:78:88
+Nov 13 12:34:19 dnsmasq-dhcp[2115]: DHCPOFFER(eth0) 192.168.50.106 02:50:a0:06:de:22
+Nov 13 12:34:19 dnsmasq-dhcp[2115]: DHCPOFFER(eth0) 192.168.50.124 02:50:a0:18:78:88
+Nov 13 12:34:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.106 02:50:a0:06:de:22
+Nov 13 12:34:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.124 02:50:a0:18:78:88
+Nov 13 12:34:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.106 02:50:a0:06:de:22 smart-tv
+Nov 13 12:34:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.124 02:50:a0:18:78:88 windows-desktop
+Nov 13 12:34:19 dnsmasq[2115]: DHCP smart-tv is 192.168.50.106
+Nov 13 12:34:19 dnsmasq[2115]: DHCP windows-desktop is 192.168.50.124
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 vendor class: MSFT 5.0
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 client provides name: work-laptop
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: DHCPDISCOVER(eth0) 02:50:a0:00:00:00
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: DHCPDISCOVER(eth0) 02:50:a0:03:6f:11
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 DHCPDISCOVER(eth0) 02:50:a0:11:75:0b
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: DHCPOFFER(eth0) 192.168.50.100 02:50:a0:00:00:00
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: DHCPOFFER(eth0) 192.168.50.103 02:50:a0:03:6f:11
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 tags: eth0
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 DHCPOFFER(eth0) 192.168.50.117 02:50:a0:11:75:0b
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 next server: 192.168.50.2
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 sent size:  1 option: 53 message-type  2
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.100 02:50:a0:00:00:00
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.103 02:50:a0:03:6f:11
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 DHCPREQUEST(eth0) 192.168.50.117 02:50:a0:11:75:0b
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.100 02:50:a0:00:00:00 laptop-ayse
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.103 02:50:a0:03:6f:11 android-ali
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 DHCPACK(eth0) 192.168.50.117 02:50:a0:11:75:0b work-laptop
+Nov 13 12:35:19 dnsmasq-dhcp[2115]: 1211560518 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:35:19 dnsmasq[2115]: DHCP laptop-ayse is 192.168.50.100
+Nov 13 12:35:19 dnsmasq[2115]: DHCP android-ali is 192.168.50.103
+Nov 13 12:35:19 dnsmasq[2115]: DHCP work-laptop is 192.168.50.117
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 vendor class: udhcp 1.31.1
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 client provides name: ring-doorbell
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 DHCPDISCOVER(eth0) 02:50:a0:10:50:b0
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 tags: eth0
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 DHCPOFFER(eth0) 192.168.50.116 02:50:a0:10:50:b0
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 next server: 192.168.50.2
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 sent size:  1 option: 53 message-type  2
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 DHCPREQUEST(eth0) 192.168.50.116 02:50:a0:10:50:b0
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 DHCPACK(eth0) 192.168.50.116 02:50:a0:10:50:b0 ring-doorbell
+Nov 13 12:39:19 dnsmasq-dhcp[2115]: 1198620503 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:39:19 dnsmasq[2115]: DHCP ring-doorbell is 192.168.50.116
+Nov 13 12:40:19 dnsmasq-dhcp[2115]: 1035702747 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:40:19 dnsmasq-dhcp[2115]: 1035702747 client provides name: ipad-salon
+Nov 13 12:40:19 dnsmasq-dhcp[2115]: 1035702747 DHCPDISCOVER(eth0) 02:50:a0:02:4a:b6
+Nov 13 12:40:19 dnsmasq-dhcp[2115]: 1035702747 tags: eth0
+Nov 13 12:40:19 dnsmasq-dhcp[2115]: 1035702747 DHCPOFFER(eth0) 192.168.50.102 02:50:a0:02:4a:b6
+Nov 13 12:40:19 dnsmasq-dhcp[2115]: 1035702747 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:40:19 dnsmasq-dhcp[2115]: 1035702747 next server: 192.168.50.2
+Nov 13 12:40:19 dnsmasq-dhcp[2115]: 1035702747 sent size:  1 option: 53 message-type  2
+Nov 13 12:40:19 dnsmasq-dhcp[2115]: 1035702747 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:40:19 dnsmasq-dhcp[2115]: 1035702747 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:40:19 dnsmasq-dhcp[2115]: 1035702747 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:40:19 dnsmasq-dhcp[2115]: 1035702747 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:40:19 dnsmasq-dhcp[2115]: 1035702747 DHCPREQUEST(eth0) 192.168.50.102 02:50:a0:02:4a:b6
+Nov 13 12:40:19 dnsmasq-dhcp[2115]: 1035702747 DHCPACK(eth0) 192.168.50.102 02:50:a0:02:4a:b6 ipad-salon
+Nov 13 12:40:19 dnsmasq-dhcp[2115]: 1035702747 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:40:19 dnsmasq[2115]: DHCP ipad-salon is 192.168.50.102
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 vendor class: Hewlett-Packard JetDirect
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 client provides name: printer-hp
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 vendor class: dhcpcd-10.0.6:Linux-6.6
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 client provides name: nas
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 DHCPDISCOVER(eth0) 02:50:a0:07:03:7d
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 DHCPDISCOVER(eth0) 02:50:a0:0a:72:8e
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 tags: eth0
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 DHCPOFFER(eth0) 192.168.50.107 02:50:a0:07:03:7d
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 next server: 192.168.50.2
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 sent size:  1 option: 53 message-type  2
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 tags: eth0
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 DHCPOFFER(eth0) 192.168.50.110 02:50:a0:0a:72:8e
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 next server: 192.168.50.2
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 sent size:  1 option: 53 message-type  2
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 DHCPREQUEST(eth0) 192.168.50.107 02:50:a0:07:03:7d
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 DHCPREQUEST(eth0) 192.168.50.110 02:50:a0:0a:72:8e
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 DHCPACK(eth0) 192.168.50.107 02:50:a0:07:03:7d printer-hp
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1095492614 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 DHCPACK(eth0) 192.168.50.110 02:50:a0:0a:72:8e nas
+Nov 13 12:43:19 dnsmasq-dhcp[2115]: 1122926385 sent size:  4 option: 51 lease-time  1d
+Nov 13 12:43:19 dnsmasq[2115]: DHCP printer-hp is 192.168.50.107
+Nov 13 12:43:19 dnsmasq[2115]: DHCP nas is 192.168.50.110
+Nov 13 12:44:19 dnsmasq-dhcp[2115]: DHCPDISCOVER(eth0) 02:50:a0:0c:bc:44
+Nov 13 12:44:19 dnsmasq-dhcp[2115]: DHCPDISCOVER(eth0) 02:50:a0:15:09:77
+Nov 13 12:44:19 dnsmasq-dhcp[2115]: DHCPOFFER(eth0) 192.168.50.112 02:50:a0:0c:bc:44
+Nov 13 12:44:19 dnsmasq-dhcp[2115]: DHCPOFFER(eth0) 192.168.50.121 02:50:a0:15:09:77
+Nov 13 12:44:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.112 02:50:a0:0c:bc:44
+Nov 13 12:44:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.121 02:50:a0:15:09:77
+Nov 13 12:44:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.112 02:50:a0:0c:bc:44 ps5
+Nov 13 12:44:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.121 02:50:a0:15:09:77 thermostat
+Nov 13 12:44:19 dnsmasq[2115]: DHCP ps5 is 192.168.50.112
+Nov 13 12:44:19 dnsmasq[2115]: DHCP thermostat is 192.168.50.121
+Nov 13 13:28:19 dnsmasq-dhcp[2115]: 1014860211 DHCPREQUEST(eth0) 192.168.50.101 02:50:a0:01:25:5b
+Nov 13 13:28:19 dnsmasq-dhcp[2115]: 1014860211 DHCPACK(eth0) 192.168.50.101 02:50:a0:01:25:5b iphone-mehmet
+Nov 13 13:28:19 dnsmasq-dhcp[2115]: 1014860211 sent size:  4 option: 51 lease-time  1d
+Nov 13 13:28:19 dnsmasq[2115]: DHCP iphone-mehmet is 192.168.50.101
+Nov 13 13:38:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.109 02:50:a0:09:4d:33
+Nov 13 13:38:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.109 02:50:a0:09:4d:33 hue-bridge
+Nov 13 13:38:19 dnsmasq[2115]: DHCP hue-bridge is 192.168.50.109
+Nov 13 13:46:19 dnsmasq-dhcp[2115]: 1157194174 DHCPREQUEST(eth0) 192.168.50.113 02:50:a0:0d:e1:9f
+Nov 13 13:46:19 dnsmasq-dhcp[2115]: 1157194174 DHCPACK(eth0) 192.168.50.113 02:50:a0:0d:e1:9f xbox
+Nov 13 13:46:19 dnsmasq-dhcp[2115]: 1157194174 sent size:  4 option: 51 lease-time  1d
+Nov 13 13:46:19 dnsmasq[2115]: DHCP xbox is 192.168.50.113
+Nov 13 13:49:19 dnsmasq-dhcp[2115]: 1141582365 DHCPREQUEST(eth0) 192.168.50.111 02:50:a0:0b:97:e9
+Nov 13 13:49:19 dnsmasq-dhcp[2115]: 1141582365 DHCPACK(eth0) 192.168.50.111 02:50:a0:0b:97:e9 raspberrypi
+Nov 13 13:49:19 dnsmasq-dhcp[2115]: 1141582365 sent size:  4 option: 51 lease-time  1d
+Nov 13 13:49:19 dnsmasq[2115]: DHCP raspberrypi is 192.168.50.111
+Nov 13 13:51:19 dnsmasq-dhcp[2115]: DHCPSOLICIT(eth0) 00:01:00:01:2e:12:7e:ea:02:50:a0:12:9a:66
+Nov 13 13:51:19 dnsmasq-dhcp[2115]: DHCPADVERTISE(eth0) fd00:50::112 00:01:00:01:2e:12:7e:ea:02:50:a0:12:9a:66
+Nov 13 13:51:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 00:01:00:01:2e:12:7e:ea:02:50:a0:12:9a:66
+Nov 13 13:51:19 dnsmasq-dhcp[2115]: DHCPREPLY(eth0) fd00:50::112 00:01:00:01:2e:12:7e:ea:02:50:a0:12:9a:66 kindle
+Nov 13 14:44:19 dnsmasq-dhcp[2115]: 1126259308 DHCPREQUEST(eth0) 192.168.50.110 02:50:a0:0a:72:8e
+Nov 13 14:44:19 dnsmasq-dhcp[2115]: 1126259308 DHCPACK(eth0) 192.168.50.110 02:50:a0:0a:72:8e nas
+Nov 13 14:44:19 dnsmasq-dhcp[2115]: 1126259308 sent size:  4 option: 51 lease-time  1d
+Nov 13 14:44:19 dnsmasq[2115]: DHCP nas is 192.168.50.110
+Nov 13 14:48:19 dnsmasq-dhcp[2115]: 1177513809 DHCPREQUEST(eth0) 192.168.50.114 02:50:a0:0e:06:fa
+Nov 13 14:48:19 dnsmasq-dhcp[2115]: 1177513809 DHCPACK(eth0) 192.168.50.114 02:50:a0:0e:06:fa shelly-plug-1
+Nov 13 14:48:19 dnsmasq-dhcp[2115]: 1177513809 sent size:  4 option: 51 lease-time  1d
+Nov 13 14:48:19 dnsmasq[2115]: DHCP shelly-plug-1 is 192.168.50.114
+Nov 13 14:49:19 dnsmasq-dhcp[2115]: 1250516724 DHCPSOLICIT(eth0) 00:01:00:01:2e:14:8c:04:02:50:a0:14:e4:1c
+Nov 13 14:49:19 dnsmasq-dhcp[2115]: 1250516724 DHCPADVERTISE(eth0) fd00:50::114 00:01:00:01:2e:14:8c:04:02:50:a0:14:e4:1c
+Nov 13 14:49:19 dnsmasq-dhcp[2115]: 1250516724 DHCPREQUEST(eth0) 00:01:00:01:2e:14:8c:04:02:50:a0:14:e4:1c
+Nov 13 14:49:19 dnsmasq-dhcp[2115]: 1250516724 DHCPREPLY(eth0) fd00:50::114 00:01:00:01:2e:14:8c:04:02:50:a0:14:e4:1c chromecast
+Nov 13 14:55:19 dnsmasq-dhcp[2115]: 1291764467 DHCPREQUEST(eth0) 192.168.50.123 02:50:a0:17:53:2d
+Nov 13 14:55:19 dnsmasq-dhcp[2115]: 1291764467 DHCPACK(eth0) 192.168.50.123 02:50:a0:17:53:2d guest-phone
+Nov 13 14:55:19 dnsmasq-dhcp[2115]: 1291764467 sent size:  4 option: 51 lease-time  1d
+Nov 13 14:55:19 dnsmasq[2115]: DHCP guest-phone is 192.168.50.123
+Nov 13 15:16:19 dnsmasq-dhcp[2115]: 1203244057 DHCPSOLICIT(eth0) 00:01:00:01:2e:10:70:d0:02:50:a0:10:50:b0
+Nov 13 15:16:19 dnsmasq-dhcp[2115]: 1203244057 DHCPADVERTISE(eth0) fd00:50::110 00:01:00:01:2e:10:70:d0:02:50:a0:10:50:b0
+Nov 13 15:16:19 dnsmasq-dhcp[2115]: 1203244057 DHCPREQUEST(eth0) 00:01:00:01:2e:10:70:d0:02:50:a0:10:50:b0
+Nov 13 15:16:19 dnsmasq-dhcp[2115]: 1203244057 DHCPREPLY(eth0) fd00:50::110 00:01:00:01:2e:10:70:d0:02:50:a0:10:50:b0 ring-doorbell
+Nov 13 16:08:15 dnsmasq-dhcp[2115]: 1310832059 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 16:08:15 dnsmasq-dhcp[2115]: 1310832059 client provides name: unknown-1
+Nov 13 16:08:15 dnsmasq-dhcp[2115]: 1310832059 DHCPDISCOVER(eth0) 02:50:a0:c9:0d:73
+Nov 13 16:08:15 dnsmasq-dhcp[2115]: 1310832059 tags: eth0
+Nov 13 16:08:15 dnsmasq-dhcp[2115]: 1310832059 DHCPOFFER(eth0) 192.168.50.250 02:50:a0:c9:0d:73
+Nov 13 16:08:15 dnsmasq-dhcp[2115]: 1310832059 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 16:08:15 dnsmasq-dhcp[2115]: 1310832059 next server: 192.168.50.2
+Nov 13 16:08:15 dnsmasq-dhcp[2115]: 1310832059 sent size:  1 option: 53 message-type  2
+Nov 13 16:08:15 dnsmasq-dhcp[2115]: 1310832059 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 16:08:15 dnsmasq-dhcp[2115]: 1310832059 sent size:  4 option: 51 lease-time  1d
+Nov 13 16:08:15 dnsmasq-dhcp[2115]: 1310832059 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 16:08:15 dnsmasq-dhcp[2115]: 1310832059 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 16:08:15 dnsmasq-dhcp[2115]: 1310832059 DHCPREQUEST(eth0) 10.0.0.23 02:50:a0:c9:0d:73
+Nov 13 16:08:15 dnsmasq-dhcp[2115]: 1310832059 DHCPNAK(eth0) 10.0.0.23 02:50:a0:c9:0d:73 wrong network
+Nov 13 16:20:19 dnsmasq-dhcp[2115]: DHCPRELEASE(eth0) 192.168.50.109 02:50:a0:09:4d:33
+Nov 13 16:22:19 dnsmasq-dhcp[2115]: 1160826023 DHCPREQUEST(eth0) 192.168.50.113 02:50:a0:0d:e1:9f
+Nov 13 16:22:19 dnsmasq-dhcp[2115]: 1160826023 DHCPACK(eth0) 192.168.50.113 02:50:a0:0d:e1:9f xbox
+Nov 13 16:22:19 dnsmasq-dhcp[2115]: 1160826023 sent size:  4 option: 51 lease-time  1d
+Nov 13 16:22:19 dnsmasq[2115]: DHCP xbox is 192.168.50.113
+Nov 13 16:26:19 dnsmasq-dhcp[2115]: 1310831982 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 16:26:19 dnsmasq-dhcp[2115]: 1310831982 client provides name: unknown-0
+Nov 13 16:26:19 dnsmasq-dhcp[2115]: 1310831982 DHCPDISCOVER(eth0) 02:50:a0:c8:e8:18
+Nov 13 16:26:19 dnsmasq-dhcp[2115]: 1310831982 tags: eth0
+Nov 13 16:26:19 dnsmasq-dhcp[2115]: 1310831982 DHCPOFFER(eth0) 192.168.50.250 02:50:a0:c8:e8:18
+Nov 13 16:26:19 dnsmasq-dhcp[2115]: 1310831982 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 16:26:19 dnsmasq-dhcp[2115]: 1310831982 next server: 192.168.50.2
+Nov 13 16:26:19 dnsmasq-dhcp[2115]: 1310831982 sent size:  1 option: 53 message-type  2
+Nov 13 16:26:19 dnsmasq-dhcp[2115]: 1310831982 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 16:26:19 dnsmasq-dhcp[2115]: 1310831982 sent size:  4 option: 51 lease-time  1d
+Nov 13 16:26:19 dnsmasq-dhcp[2115]: 1310831982 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 16:26:19 dnsmasq-dhcp[2115]: 1310831982 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 16:26:19 dnsmasq-dhcp[2115]: 1310831982 DHCPREQUEST(eth0) 10.0.0.23 02:50:a0:c8:e8:18
+Nov 13 16:26:19 dnsmasq-dhcp[2115]: 1310831982 DHCPNAK(eth0) 10.0.0.23 02:50:a0:c8:e8:18 wrong network
+Nov 13 16:37:19 dnsmasq-dhcp[2115]: 1254274001 DHCPREQUEST(eth0) 192.168.50.120 02:50:a0:14:e4:1c
+Nov 13 16:37:19 dnsmasq-dhcp[2115]: 1254274001 DHCPACK(eth0) 192.168.50.120 02:50:a0:14:e4:1c chromecast
+Nov 13 16:37:19 dnsmasq-dhcp[2115]: 1254274001 sent size:  4 option: 51 lease-time  1d
+Nov 13 16:37:19 dnsmasq[2115]: DHCP chromecast is 192.168.50.120
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 vendor class: ESP32
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 client provides name: shelly-plug-1
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 DHCPDISCOVER(eth0) 02:50:a0:0e:06:fa
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 tags: eth0
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 DHCPOFFER(eth0) 192.168.50.114 02:50:a0:0e:06:fa
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 next server: 192.168.50.2
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 sent size:  1 option: 53 message-type  2
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 sent size:  4 option: 51 lease-time  1d
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 DHCPREQUEST(eth0) 192.168.50.114 02:50:a0:0e:06:fa
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 DHCPACK(eth0) 192.168.50.114 02:50:a0:0e:06:fa shelly-plug-1
+Nov 13 16:41:19 dnsmasq-dhcp[2115]: 1180695052 sent size:  4 option: 51 lease-time  1d
+Nov 13 16:41:19 dnsmasq[2115]: DHCP shelly-plug-1 is 192.168.50.114
+Nov 13 16:42:19 dnsmasq-dhcp[2115]: DHCPSOLICIT(eth0) 00:01:00:01:2e:00:00:00:02:50:a0:00:00:00
+Nov 13 16:42:19 dnsmasq-dhcp[2115]: DHCPADVERTISE(eth0) fd00:50::100 00:01:00:01:2e:00:00:00:02:50:a0:00:00:00
+Nov 13 16:42:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 00:01:00:01:2e:00:00:00:02:50:a0:00:00:00
+Nov 13 16:42:19 dnsmasq-dhcp[2115]: DHCPREPLY(eth0) fd00:50::100 00:01:00:01:2e:00:00:00:02:50:a0:00:00:00 laptop-ayse
+Nov 13 16:48:19 dnsmasq-dhcp[2115]: 1279134234 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 16:48:19 dnsmasq-dhcp[2115]: 1279134234 client provides name: echo-dot
+Nov 13 16:48:19 dnsmasq-dhcp[2115]: 1279134234 DHCPDISCOVER(eth0) 02:50:a0:16:2e:d2
+Nov 13 16:48:19 dnsmasq-dhcp[2115]: 1279134234 tags: eth0
+Nov 13 16:48:19 dnsmasq-dhcp[2115]: 1279134234 DHCPOFFER(eth0) 192.168.50.122 02:50:a0:16:2e:d2
+Nov 13 16:48:19 dnsmasq-dhcp[2115]: 1279134234 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 16:48:19 dnsmasq-dhcp[2115]: 1279134234 next server: 192.168.50.2
+Nov 13 16:48:19 dnsmasq-dhcp[2115]: 1279134234 sent size:  1 option: 53 message-type  2
+Nov 13 16:48:19 dnsmasq-dhcp[2115]: 1279134234 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 16:48:19 dnsmasq-dhcp[2115]: 1279134234 sent size:  4 option: 51 lease-time  1d
+Nov 13 16:48:19 dnsmasq-dhcp[2115]: 1279134234 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 16:48:19 dnsmasq-dhcp[2115]: 1279134234 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 16:48:19 dnsmasq-dhcp[2115]: 1279134234 DHCPREQUEST(eth0) 192.168.50.122 02:50:a0:16:2e:d2
+Nov 13 16:48:19 dnsmasq-dhcp[2115]: 1279134234 DHCPACK(eth0) 192.168.50.122 02:50:a0:16:2e:d2 echo-dot
+Nov 13 16:48:19 dnsmasq-dhcp[2115]: 1279134234 sent size:  4 option: 51 lease-time  1d
+Nov 13 16:48:19 dnsmasq[2115]: DHCP echo-dot is 192.168.50.122
+Nov 13 16:58:19 dnsmasq-dhcp[2115]: 1214039793 DHCPREQUEST(eth0) 192.168.50.117 02:50:a0:11:75:0b
+Nov 13 16:58:19 dnsmasq-dhcp[2115]: 1214039793 DHCPACK(eth0) 192.168.50.117 02:50:a0:11:75:0b work-laptop
+Nov 13 16:58:19 dnsmasq-dhcp[2115]: 1214039793 sent size:  4 option: 51 lease-time  1d
+Nov 13 16:58:19 dnsmasq[2115]: DHCP work-laptop is 192.168.50.117
+Nov 13 16:59:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.121 02:50:a0:15:09:77
+Nov 13 16:59:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.121 02:50:a0:15:09:77 thermostat
+Nov 13 16:59:19 dnsmasq[2115]: DHCP thermostat is 192.168.50.121
+Nov 13 17:03:19 dnsmasq-dhcp[2115]: 1236271627 DHCPREQUEST(eth0) 192.168.50.119 02:50:a0:13:bf:c1
+Nov 13 17:03:19 dnsmasq-dhcp[2115]: 1236271627 DHCPACK(eth0) 192.168.50.119 02:50:a0:13:bf:c1 sonos-kitchen
+Nov 13 17:03:19 dnsmasq-dhcp[2115]: 1236271627 sent size:  4 option: 51 lease-time  1d
+Nov 13 17:03:19 dnsmasq[2115]: DHCP sonos-kitchen is 192.168.50.119
+Nov 13 17:12:19 dnsmasq-dhcp[2115]: 1130506539 DHCPRELEASE(eth0) 192.168.50.110 02:50:a0:0a:72:8e
+Nov 13 17:23:19 dnsmasq-dhcp[2115]: 1076167667 DHCPREQUEST(eth0) 192.168.50.105 02:50:a0:05:b9:c7
+Nov 13 17:23:19 dnsmasq-dhcp[2115]: 1076167667 DHCPACK(eth0) 192.168.50.105 02:50:a0:05:b9:c7 macbook-pro
+Nov 13 17:23:19 dnsmasq-dhcp[2115]: 1076167667 sent size:  4 option: 51 lease-time  1d
+Nov 13 17:23:19 dnsmasq[2115]: DHCP macbook-pro is 192.168.50.105
+Nov 13 18:27:19 dnsmasq-dhcp[2115]: 1216364971 DHCPREQUEST(eth0) 192.168.50.117 02:50:a0:11:75:0b
+Nov 13 18:27:19 dnsmasq-dhcp[2115]: 1216364971 DHCPACK(eth0) 192.168.50.117 02:50:a0:11:75:0b work-laptop
+Nov 13 18:27:19 dnsmasq-dhcp[2115]: 1216364971 sent size:  4 option: 51 lease-time  1d
+Nov 13 18:27:19 dnsmasq[2115]: DHCP work-laptop is 192.168.50.117
+Nov 13 18:37:19 dnsmasq-dhcp[2115]: DHCPDISCOVER(eth0) 02:50:a0:06:de:22
+Nov 13 18:37:19 dnsmasq-dhcp[2115]: DHCPOFFER(eth0) 192.168.50.106 02:50:a0:06:de:22
+Nov 13 18:37:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.106 02:50:a0:06:de:22
+Nov 13 18:37:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.106 02:50:a0:06:de:22 smart-tv
+Nov 13 18:37:19 dnsmasq[2115]: DHCP smart-tv is 192.168.50.106
+Nov 13 18:50:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.103 02:50:a0:03:6f:11
+Nov 13 18:50:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.103 02:50:a0:03:6f:11 android-ali
+Nov 13 18:50:19 dnsmasq[2115]: DHCP android-ali is 192.168.50.103
+Nov 13 18:54:19 dnsmasq-dhcp[2115]: 1283340531 DHCPSOLICIT(eth0) 00:01:00:01:2e:16:9a:1e:02:50:a0:16:2e:d2
+Nov 13 18:54:19 dnsmasq-dhcp[2115]: 1283340531 DHCPADVERTISE(eth0) fd00:50::116 00:01:00:01:2e:16:9a:1e:02:50:a0:16:2e:d2
+Nov 13 18:54:19 dnsmasq-dhcp[2115]: 1283340531 DHCPREQUEST(eth0) 00:01:00:01:2e:16:9a:1e:02:50:a0:16:2e:d2
+Nov 13 18:54:19 dnsmasq-dhcp[2115]: 1283340531 DHCPREPLY(eth0) fd00:50::116 00:01:00:01:2e:16:9a:1e:02:50:a0:16:2e:d2 echo-dot
+Nov 13 19:05:19 dnsmasq-dhcp[2115]: 1095505908 DHCPREQUEST(eth0) 192.168.50.107 02:50:a0:07:03:7d
+Nov 13 19:05:19 dnsmasq-dhcp[2115]: 1095505908 DHCPACK(eth0) 192.168.50.107 02:50:a0:07:03:7d printer-hp
+Nov 13 19:05:19 dnsmasq-dhcp[2115]: 1095505908 sent size:  4 option: 51 lease-time  1d
+Nov 13 19:05:19 dnsmasq[2115]: DHCP printer-hp is 192.168.50.107
+Nov 13 19:12:19 dnsmasq-dhcp[2115]: 1037295322 DHCPREQUEST(eth0) 192.168.50.102 02:50:a0:02:4a:b6
+Nov 13 19:12:19 dnsmasq-dhcp[2115]: 1037295322 DHCPACK(eth0) 192.168.50.102 02:50:a0:02:4a:b6 ipad-salon
+Nov 13 19:12:19 dnsmasq-dhcp[2115]: 1037295322 sent size:  4 option: 51 lease-time  1d
+Nov 13 19:12:19 dnsmasq[2115]: DHCP ipad-salon is 192.168.50.102
+Nov 13 19:12:20 dnsmasq-dhcp[2115]: 1310832136 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 19:12:20 dnsmasq-dhcp[2115]: 1310832136 client provides name: unknown-2
+Nov 13 19:12:20 dnsmasq-dhcp[2115]: 1310832136 DHCPDISCOVER(eth0) 02:50:a0:ca:32:ce
+Nov 13 19:12:20 dnsmasq-dhcp[2115]: 1310832136 tags: eth0
+Nov 13 19:12:20 dnsmasq-dhcp[2115]: 1310832136 DHCPOFFER(eth0) 192.168.50.250 02:50:a0:ca:32:ce
+Nov 13 19:12:20 dnsmasq-dhcp[2115]: 1310832136 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 19:12:20 dnsmasq-dhcp[2115]: 1310832136 next server: 192.168.50.2
+Nov 13 19:12:20 dnsmasq-dhcp[2115]: 1310832136 sent size:  1 option: 53 message-type  2
+Nov 13 19:12:20 dnsmasq-dhcp[2115]: 1310832136 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 19:12:20 dnsmasq-dhcp[2115]: 1310832136 sent size:  4 option: 51 lease-time  1d
+Nov 13 19:12:20 dnsmasq-dhcp[2115]: 1310832136 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 19:12:20 dnsmasq-dhcp[2115]: 1310832136 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 19:12:20 dnsmasq-dhcp[2115]: 1310832136 DHCPREQUEST(eth0) 10.0.0.23 02:50:a0:ca:32:ce
+Nov 13 19:12:20 dnsmasq-dhcp[2115]: 1310832136 DHCPNAK(eth0) 10.0.0.23 02:50:a0:ca:32:ce wrong network
+Nov 13 19:18:19 dnsmasq-dhcp[2115]: 1206654857 DHCPREQUEST(eth0) 192.168.50.116 02:50:a0:10:50:b0
+Nov 13 19:18:19 dnsmasq-dhcp[2115]: 1206654857 DHCPACK(eth0) 192.168.50.116 02:50:a0:10:50:b0 ring-doorbell
+Nov 13 19:18:19 dnsmasq-dhcp[2115]: 1206654857 sent size:  4 option: 51 lease-time  1d
+Nov 13 19:18:19 dnsmasq[2115]: DHCP ring-doorbell is 192.168.50.116
+Nov 13 19:52:19 dnsmasq-dhcp[2115]: 1144087254 DHCPREQUEST(eth0) 192.168.50.111 02:50:a0:0b:97:e9
+Nov 13 19:52:19 dnsmasq-dhcp[2115]: 1144087254 DHCPACK(eth0) 192.168.50.111 02:50:a0:0b:97:e9 raspberrypi
+Nov 13 19:52:19 dnsmasq-dhcp[2115]: 1144087254 sent size:  4 option: 51 lease-time  1d
+Nov 13 19:52:19 dnsmasq[2115]: DHCP raspberrypi is 192.168.50.111
+Nov 13 20:11:19 dnsmasq-dhcp[2115]: 1016677179 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 20:11:19 dnsmasq-dhcp[2115]: 1016677179 client provides name: iphone-mehmet
+Nov 13 20:11:19 dnsmasq-dhcp[2115]: 1016677179 DHCPDISCOVER(eth0) 02:50:a0:01:25:5b
+Nov 13 20:11:19 dnsmasq-dhcp[2115]: 1016677179 tags: eth0
+Nov 13 20:11:19 dnsmasq-dhcp[2115]: 1016677179 DHCPOFFER(eth0) 192.168.50.101 02:50:a0:01:25:5b
+Nov 13 20:11:19 dnsmasq-dhcp[2115]: 1016677179 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 20:11:19 dnsmasq-dhcp[2115]: 1016677179 next server: 192.168.50.2
+Nov 13 20:11:19 dnsmasq-dhcp[2115]: 1016677179 sent size:  1 option: 53 message-type  2
+Nov 13 20:11:19 dnsmasq-dhcp[2115]: 1016677179 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 20:11:19 dnsmasq-dhcp[2115]: 1016677179 sent size:  4 option: 51 lease-time  1d
+Nov 13 20:11:19 dnsmasq-dhcp[2115]: 1016677179 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 20:11:19 dnsmasq-dhcp[2115]: 1016677179 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 20:11:19 dnsmasq-dhcp[2115]: 1016677179 DHCPREQUEST(eth0) 192.168.50.101 02:50:a0:01:25:5b
+Nov 13 20:11:19 dnsmasq-dhcp[2115]: 1016677179 DHCPACK(eth0) 192.168.50.101 02:50:a0:01:25:5b iphone-mehmet
+Nov 13 20:11:19 dnsmasq-dhcp[2115]: 1016677179 sent size:  4 option: 51 lease-time  1d
+Nov 13 20:11:19 dnsmasq[2115]: DHCP iphone-mehmet is 192.168.50.101
+Nov 13 20:19:19 dnsmasq-dhcp[2115]: 1218845801 DHCPREQUEST(eth0) 192.168.50.117 02:50:a0:11:75:0b
+Nov 13 20:19:19 dnsmasq-dhcp[2115]: 1218845801 DHCPACK(eth0) 192.168.50.117 02:50:a0:11:75:0b work-laptop
+Nov 13 20:19:19 dnsmasq-dhcp[2115]: 1218845801 sent size:  4 option: 51 lease-time  1d
+Nov 13 20:19:19 dnsmasq[2115]: DHCP work-laptop is 192.168.50.117
+Nov 13 20:49:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.109 02:50:a0:09:4d:33
+Nov 13 20:49:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.109 02:50:a0:09:4d:33 hue-bridge
+Nov 13 20:49:19 dnsmasq[2115]: DHCP hue-bridge is 192.168.50.109
+Nov 13 21:13:19 dnsmasq-dhcp[2115]: DHCPDISCOVER(eth0) 02:50:a0:03:6f:11
+Nov 13 21:13:19 dnsmasq-dhcp[2115]: DHCPOFFER(eth0) 192.168.50.103 02:50:a0:03:6f:11
+Nov 13 21:13:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.103 02:50:a0:03:6f:11
+Nov 13 21:13:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.103 02:50:a0:03:6f:11 android-ali
+Nov 13 21:13:19 dnsmasq[2115]: DHCP android-ali is 192.168.50.103
+Nov 13 21:24:19 dnsmasq-dhcp[2115]: 1222314780 DHCPREQUEST(eth0) 192.168.50.117 02:50:a0:11:75:0b
+Nov 13 21:24:19 dnsmasq-dhcp[2115]: 1222314780 DHCPACK(eth0) 192.168.50.117 02:50:a0:11:75:0b work-laptop
+Nov 13 21:24:19 dnsmasq-dhcp[2115]: 1222314780 sent size:  4 option: 51 lease-time  1d
+Nov 13 21:24:19 dnsmasq[2115]: DHCP work-laptop is 192.168.50.117
+Nov 13 21:28:19 dnsmasq-dhcp[2115]: 1236799814 DHCPREQUEST(eth0) 192.168.50.119 02:50:a0:13:bf:c1
+Nov 13 21:28:19 dnsmasq-dhcp[2115]: 1236799814 DHCPACK(eth0) 192.168.50.119 02:50:a0:13:bf:c1 sonos-kitchen
+Nov 13 21:28:19 dnsmasq-dhcp[2115]: 1236799814 sent size:  4 option: 51 lease-time  1d
+Nov 13 21:28:19 dnsmasq[2115]: DHCP sonos-kitchen is 192.168.50.119
+Nov 13 21:39:19 dnsmasq-dhcp[2115]: 1185177338 DHCPREQUEST(eth0) 192.168.50.114 02:50:a0:0e:06:fa
+Nov 13 21:39:19 dnsmasq-dhcp[2115]: 1185177338 DHCPACK(eth0) 192.168.50.114 02:50:a0:0e:06:fa shelly-plug-1
+Nov 13 21:39:19 dnsmasq-dhcp[2115]: 1185177338 sent size:  4 option: 51 lease-time  1d
+Nov 13 21:39:19 dnsmasq[2115]: DHCP shelly-plug-1 is 192.168.50.114
+Nov 13 21:44:19 dnsmasq-dhcp[2115]: 1018536864 DHCPREQUEST(eth0) 192.168.50.101 02:50:a0:01:25:5b
+Nov 13 21:44:19 dnsmasq-dhcp[2115]: 1018536864 DHCPACK(eth0) 192.168.50.101 02:50:a0:01:25:5b iphone-mehmet
+Nov 13 21:44:19 dnsmasq-dhcp[2115]: 1018536864 sent size:  4 option: 51 lease-time  1d
+Nov 13 21:44:19 dnsmasq[2115]: DHCP iphone-mehmet is 192.168.50.101
+Nov 13 21:50:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.109 02:50:a0:09:4d:33
+Nov 13 21:50:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.109 02:50:a0:09:4d:33 hue-bridge
+Nov 13 21:50:19 dnsmasq[2115]: DHCP hue-bridge is 192.168.50.109
+Nov 13 22:05:19 dnsmasq-dhcp[2115]: 1080764594 DHCPRELEASE(eth0) 192.168.50.105 02:50:a0:05:b9:c7
+Nov 13 22:11:19 dnsmasq-dhcp[2115]: 1207703578 DHCPREQUEST(eth0) 192.168.50.116 02:50:a0:10:50:b0
+Nov 13 22:11:19 dnsmasq-dhcp[2115]: 1207703578 DHCPACK(eth0) 192.168.50.116 02:50:a0:10:50:b0 ring-doorbell
+Nov 13 22:11:19 dnsmasq-dhcp[2115]: 1207703578 sent size:  4 option: 51 lease-time  1d
+Nov 13 22:11:19 dnsmasq[2115]: DHCP ring-doorbell is 192.168.50.116
+Nov 13 22:28:19 dnsmasq-dhcp[2115]: 1164098088 DHCPREQUEST(eth0) 192.168.50.113 02:50:a0:0d:e1:9f
+Nov 13 22:28:19 dnsmasq-dhcp[2115]: 1164098088 DHCPACK(eth0) 192.168.50.113 02:50:a0:0d:e1:9f xbox
+Nov 13 22:28:19 dnsmasq-dhcp[2115]: 1164098088 sent size:  4 option: 51 lease-time  1d
+Nov 13 22:28:19 dnsmasq[2115]: DHCP xbox is 192.168.50.113
+Nov 13 22:36:19 dnsmasq-dhcp[2115]: 1224324971 DHCPREQUEST(eth0) 192.168.50.117 02:50:a0:11:75:0b
+Nov 13 22:36:19 dnsmasq-dhcp[2115]: 1224324971 DHCPACK(eth0) 192.168.50.117 02:50:a0:11:75:0b work-laptop
+Nov 13 22:36:19 dnsmasq-dhcp[2115]: 1224324971 sent size:  4 option: 51 lease-time  1d
+Nov 13 22:36:19 dnsmasq[2115]: DHCP work-laptop is 192.168.50.117
+Nov 13 22:48:19 dnsmasq-dhcp[2115]: 1144485212 DHCPREQUEST(eth0) 192.168.50.111 02:50:a0:0b:97:e9
+Nov 13 22:48:19 dnsmasq-dhcp[2115]: 1144485212 DHCPACK(eth0) 192.168.50.111 02:50:a0:0b:97:e9 raspberrypi
+Nov 13 22:48:19 dnsmasq-dhcp[2115]: 1144485212 sent size:  4 option: 51 lease-time  1d
+Nov 13 22:48:19 dnsmasq[2115]: DHCP raspberrypi is 192.168.50.111
+Nov 13 22:58:19 dnsmasq-dhcp[2115]: 1287612598 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 13 22:58:19 dnsmasq-dhcp[2115]: 1287612598 client provides name: echo-dot
+Nov 13 22:58:19 dnsmasq-dhcp[2115]: 1287612598 DHCPDISCOVER(eth0) 02:50:a0:16:2e:d2
+Nov 13 22:58:19 dnsmasq-dhcp[2115]: 1287612598 tags: eth0
+Nov 13 22:58:19 dnsmasq-dhcp[2115]: 1287612598 DHCPOFFER(eth0) 192.168.50.122 02:50:a0:16:2e:d2
+Nov 13 22:58:19 dnsmasq-dhcp[2115]: 1287612598 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 13 22:58:19 dnsmasq-dhcp[2115]: 1287612598 next server: 192.168.50.2
+Nov 13 22:58:19 dnsmasq-dhcp[2115]: 1287612598 sent size:  1 option: 53 message-type  2
+Nov 13 22:58:19 dnsmasq-dhcp[2115]: 1287612598 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 13 22:58:19 dnsmasq-dhcp[2115]: 1287612598 sent size:  4 option: 51 lease-time  1d
+Nov 13 22:58:19 dnsmasq-dhcp[2115]: 1287612598 sent size:  4 option:  3 router  192.168.50.1
+Nov 13 22:58:19 dnsmasq-dhcp[2115]: 1287612598 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 13 22:58:19 dnsmasq-dhcp[2115]: 1287612598 DHCPREQUEST(eth0) 192.168.50.122 02:50:a0:16:2e:d2
+Nov 13 22:58:19 dnsmasq-dhcp[2115]: 1287612598 DHCPACK(eth0) 192.168.50.122 02:50:a0:16:2e:d2 echo-dot
+Nov 13 22:58:19 dnsmasq-dhcp[2115]: 1287612598 sent size:  4 option: 51 lease-time  1d
+Nov 13 22:58:19 dnsmasq[2115]: DHCP echo-dot is 192.168.50.122
+Nov 13 23:23:19 dnsmasq-dhcp[2115]: DHCPSOLICIT(eth0) 00:01:00:01:2e:00:00:00:02:50:a0:00:00:00
+Nov 13 23:23:19 dnsmasq-dhcp[2115]: DHCPADVERTISE(eth0) fd00:50::100 00:01:00:01:2e:00:00:00:02:50:a0:00:00:00
+Nov 13 23:23:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 00:01:00:01:2e:00:00:00:02:50:a0:00:00:00
+Nov 13 23:23:19 dnsmasq-dhcp[2115]: DHCPREPLY(eth0) fd00:50::100 00:01:00:01:2e:00:00:00:02:50:a0:00:00:00 laptop-ayse
+Nov 13 23:29:19 dnsmasq-dhcp[2115]: 1085063756 DHCPREQUEST(eth0) 192.168.50.105 02:50:a0:05:b9:c7
+Nov 13 23:29:19 dnsmasq-dhcp[2115]: 1085063756 DHCPACK(eth0) 192.168.50.105 02:50:a0:05:b9:c7 macbook-pro
+Nov 13 23:29:19 dnsmasq-dhcp[2115]: 1085063756 sent size:  4 option: 51 lease-time  1d
+Nov 13 23:29:19 dnsmasq[2115]: DHCP macbook-pro is 192.168.50.105
+Nov 14 00:07:19 dnsmasq-dhcp[2115]: 1146984009 DHCPREQUEST(eth0) 192.168.50.111 02:50:a0:0b:97:e9
+Nov 14 00:07:19 dnsmasq-dhcp[2115]: 1146984009 DHCPACK(eth0) 192.168.50.111 02:50:a0:0b:97:e9 raspberrypi
+Nov 14 00:07:19 dnsmasq-dhcp[2115]: 1146984009 sent size:  4 option: 51 lease-time  1d
+Nov 14 00:07:19 dnsmasq[2115]: DHCP raspberrypi is 192.168.50.111
+Nov 14 00:51:19 dnsmasq-dhcp[2115]: 1065337277 DHCPREQUEST(eth0) 192.168.50.104 02:50:a0:04:94:6c
+Nov 14 00:51:19 dnsmasq-dhcp[2115]: 1065337277 DHCPACK(eth0) 192.168.50.104 02:50:a0:04:94:6c Pixel-8
+Nov 14 00:51:19 dnsmasq-dhcp[2115]: 1065337277 sent size:  4 option: 51 lease-time  1d
+Nov 14 00:51:19 dnsmasq[2115]: DHCP Pixel-8 is 192.168.50.104
+Nov 14 00:54:19 dnsmasq-dhcp[2115]: DHCPDISCOVER(eth0) 02:50:a0:00:00:00
+Nov 14 00:54:19 dnsmasq-dhcp[2115]: DHCPOFFER(eth0) 192.168.50.100 02:50:a0:00:00:00
+Nov 14 00:54:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.100 02:50:a0:00:00:00
+Nov 14 00:54:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.100 02:50:a0:00:00:00 laptop-ayse
+Nov 14 00:54:19 dnsmasq[2115]: DHCP laptop-ayse is 192.168.50.100
+Nov 14 00:57:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.115 02:50:a0:0f:2b:55
+Nov 14 00:57:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.115 02:50:a0:0f:2b:55 shelly-plug-2
+Nov 14 00:57:19 dnsmasq[2115]: DHCP shelly-plug-2 is 192.168.50.115
+Nov 14 01:03:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.124 02:50:a0:18:78:88
+Nov 14 01:03:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.124 02:50:a0:18:78:88 windows-desktop
+Nov 14 01:03:19 dnsmasq[2115]: DHCP windows-desktop is 192.168.50.124
+Nov 14 01:09:19 dnsmasq-dhcp[2115]: 1288867223 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 14 01:09:19 dnsmasq-dhcp[2115]: 1288867223 client provides name: echo-dot
+Nov 14 01:09:19 dnsmasq-dhcp[2115]: 1288867223 DHCPDISCOVER(eth0) 02:50:a0:16:2e:d2
+Nov 14 01:09:19 dnsmasq-dhcp[2115]: 1288867223 tags: eth0
+Nov 14 01:09:19 dnsmasq-dhcp[2115]: 1288867223 DHCPOFFER(eth0) 192.168.50.122 02:50:a0:16:2e:d2
+Nov 14 01:09:19 dnsmasq-dhcp[2115]: 1288867223 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 14 01:09:19 dnsmasq-dhcp[2115]: 1288867223 next server: 192.168.50.2
+Nov 14 01:09:19 dnsmasq-dhcp[2115]: 1288867223 sent size:  1 option: 53 message-type  2
+Nov 14 01:09:19 dnsmasq-dhcp[2115]: 1288867223 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 14 01:09:19 dnsmasq-dhcp[2115]: 1288867223 sent size:  4 option: 51 lease-time  1d
+Nov 14 01:09:19 dnsmasq-dhcp[2115]: 1288867223 sent size:  4 option:  3 router  192.168.50.1
+Nov 14 01:09:19 dnsmasq-dhcp[2115]: 1288867223 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 14 01:09:19 dnsmasq-dhcp[2115]: 1288867223 DHCPREQUEST(eth0) 192.168.50.122 02:50:a0:16:2e:d2
+Nov 14 01:09:19 dnsmasq-dhcp[2115]: 1288867223 DHCPACK(eth0) 192.168.50.122 02:50:a0:16:2e:d2 echo-dot
+Nov 14 01:09:19 dnsmasq-dhcp[2115]: 1288867223 sent size:  4 option: 51 lease-time  1d
+Nov 14 01:09:19 dnsmasq[2115]: DHCP echo-dot is 192.168.50.122
+Nov 14 01:13:19 dnsmasq-dhcp[2115]: 1103119729 DHCPREQUEST(eth0) 192.168.50.108 02:50:a0:08:28:d8
+Nov 14 01:13:19 dnsmasq-dhcp[2115]: 1103119729 DHCPACK(eth0) 192.168.50.108 02:50:a0:08:28:d8 roborock-s8
+Nov 14 01:13:19 dnsmasq-dhcp[2115]: 1103119729 sent size:  4 option: 51 lease-time  1d
+Nov 14 01:13:19 dnsmasq[2115]: DHCP roborock-s8 is 192.168.50.108
+Nov 14 01:18:19 dnsmasq-dhcp[2115]: DHCPRELEASE(eth0) 192.168.50.103 02:50:a0:03:6f:11
+Nov 14 01:36:19 dnsmasq-dhcp[2115]: DHCPDISCOVER(eth0) 02:50:a0:0c:bc:44
+Nov 14 01:36:19 dnsmasq-dhcp[2115]: DHCPOFFER(eth0) 192.168.50.112 02:50:a0:0c:bc:44
+Nov 14 01:36:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.112 02:50:a0:0c:bc:44
+Nov 14 01:36:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.112 02:50:a0:0c:bc:44 ps5
+Nov 14 01:36:19 dnsmasq[2115]: DHCP ps5 is 192.168.50.112
+Nov 14 02:06:19 dnsmasq-dhcp[2115]: 1240623828 DHCPREQUEST(eth0) 192.168.50.119 02:50:a0:13:bf:c1
+Nov 14 02:06:19 dnsmasq-dhcp[2115]: 1240623828 DHCPACK(eth0) 192.168.50.119 02:50:a0:13:bf:c1 sonos-kitchen
+Nov 14 02:06:19 dnsmasq-dhcp[2115]: 1240623828 sent size:  4 option: 51 lease-time  1d
+Nov 14 02:06:19 dnsmasq[2115]: DHCP sonos-kitchen is 192.168.50.119
+Nov 14 02:18:19 dnsmasq-dhcp[2115]: 1103259741 DHCPREQUEST(eth0) 192.168.50.108 02:50:a0:08:28:d8
+Nov 14 02:18:19 dnsmasq-dhcp[2115]: 1103259741 DHCPACK(eth0) 192.168.50.108 02:50:a0:08:28:d8 roborock-s8
+Nov 14 02:18:19 dnsmasq-dhcp[2115]: 1103259741 sent size:  4 option: 51 lease-time  1d
+Nov 14 02:18:19 dnsmasq[2115]: DHCP roborock-s8 is 192.168.50.108
+Nov 14 02:49:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.118 02:50:a0:12:9a:66
+Nov 14 02:49:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.118 02:50:a0:12:9a:66 kindle
+Nov 14 02:49:19 dnsmasq[2115]: DHCP kindle is 192.168.50.118
+Nov 14 02:51:19 dnsmasq-dhcp[2115]: 1067010942 DHCPREQUEST(eth0) 192.168.50.104 02:50:a0:04:94:6c
+Nov 14 02:51:19 dnsmasq-dhcp[2115]: 1067010942 DHCPACK(eth0) 192.168.50.104 02:50:a0:04:94:6c Pixel-8
+Nov 14 02:51:19 dnsmasq-dhcp[2115]: 1067010942 sent size:  4 option: 51 lease-time  1d
+Nov 14 02:51:19 dnsmasq[2115]: DHCP Pixel-8 is 192.168.50.104
+Nov 14 03:07:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.103 02:50:a0:03:6f:11
+Nov 14 03:07:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.103 02:50:a0:03:6f:11 android-ali
+Nov 14 03:07:19 dnsmasq[2115]: DHCP android-ali is 192.168.50.103
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 vendor class: android-dhcp-14
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 client provides name: guest-phone
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 DHCPDISCOVER(eth0) 02:50:a0:17:53:2d
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 tags: eth0
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 DHCPOFFER(eth0) 192.168.50.123 02:50:a0:17:53:2d
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 next server: 192.168.50.2
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 sent size:  1 option: 53 message-type  2
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 sent size:  4 option: 51 lease-time  1d
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 sent size:  4 option:  3 router  192.168.50.1
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 DHCPREQUEST(eth0) 192.168.50.123 02:50:a0:17:53:2d
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 DHCPACK(eth0) 192.168.50.123 02:50:a0:17:53:2d guest-phone
+Nov 14 03:46:19 dnsmasq-dhcp[2115]: 1296402961 sent size:  4 option: 51 lease-time  1d
+Nov 14 03:46:19 dnsmasq[2115]: DHCP guest-phone is 192.168.50.123
+Nov 14 04:19:19 dnsmasq-dhcp[2115]: 1020492119 DHCPREQUEST(eth0) 192.168.50.101 02:50:a0:01:25:5b
+Nov 14 04:19:19 dnsmasq-dhcp[2115]: 1020492119 DHCPACK(eth0) 192.168.50.101 02:50:a0:01:25:5b iphone-mehmet
+Nov 14 04:19:19 dnsmasq-dhcp[2115]: 1020492119 sent size:  4 option: 51 lease-time  1d
+Nov 14 04:19:19 dnsmasq[2115]: DHCP iphone-mehmet is 192.168.50.101
+Nov 14 04:29:19 dnsmasq-dhcp[2115]: 1166827286 DHCPRELEASE(eth0) 192.168.50.113 02:50:a0:0d:e1:9f
+Nov 14 04:40:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.109 02:50:a0:09:4d:33
+Nov 14 04:40:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.109 02:50:a0:09:4d:33 hue-bridge
+Nov 14 04:40:19 dnsmasq[2115]: DHCP hue-bridge is 192.168.50.109
+Nov 14 04:56:19 dnsmasq-dhcp[2115]: 1245178114 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 14 04:56:19 dnsmasq-dhcp[2115]: 1245178114 client provides name: sonos-kitchen
+Nov 14 04:56:19 dnsmasq-dhcp[2115]: 1245178114 DHCPDISCOVER(eth0) 02:50:a0:13:bf:c1
+Nov 14 04:56:19 dnsmasq-dhcp[2115]: 1245178114 tags: eth0
+Nov 14 04:56:19 dnsmasq-dhcp[2115]: 1245178114 DHCPOFFER(eth0) 192.168.50.119 02:50:a0:13:bf:c1
+Nov 14 04:56:19 dnsmasq-dhcp[2115]: 1245178114 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 14 04:56:19 dnsmasq-dhcp[2115]: 1245178114 next server: 192.168.50.2
+Nov 14 04:56:19 dnsmasq-dhcp[2115]: 1245178114 sent size:  1 option: 53 message-type  2
+Nov 14 04:56:19 dnsmasq-dhcp[2115]: 1245178114 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 14 04:56:19 dnsmasq-dhcp[2115]: 1245178114 sent size:  4 option: 51 lease-time  1d
+Nov 14 04:56:19 dnsmasq-dhcp[2115]: 1245178114 sent size:  4 option:  3 router  192.168.50.1
+Nov 14 04:56:19 dnsmasq-dhcp[2115]: 1245178114 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 14 04:56:19 dnsmasq-dhcp[2115]: 1245178114 DHCPREQUEST(eth0) 192.168.50.119 02:50:a0:13:bf:c1
+Nov 14 04:56:19 dnsmasq-dhcp[2115]: 1245178114 DHCPACK(eth0) 192.168.50.119 02:50:a0:13:bf:c1 sonos-kitchen
+Nov 14 04:56:19 dnsmasq-dhcp[2115]: 1245178114 sent size:  4 option: 51 lease-time  1d
+Nov 14 04:56:19 dnsmasq[2115]: DHCP sonos-kitchen is 192.168.50.119
+Nov 14 05:04:19 dnsmasq-dhcp[2115]: 1310832137 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 14 05:04:19 dnsmasq-dhcp[2115]: 1310832137 vendor class: android-dhcp-13
+Nov 14 05:04:19 dnsmasq-dhcp[2115]: 1310832137 client provides name: visitor-tablet
+Nov 14 05:04:19 dnsmasq-dhcp[2115]: 1310832137 DHCPDISCOVER(eth0) 02:50:a0:d2:5a:a6 no address available
+Nov 14 05:04:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.115 02:50:a0:0f:2b:55
+Nov 14 05:04:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.115 02:50:a0:0f:2b:55 shelly-plug-2
+Nov 14 05:04:19 dnsmasq[2115]: DHCP shelly-plug-2 is 192.168.50.115
+Nov 14 05:07:19 dnsmasq-dhcp[2115]: DHCPDECLINE(eth0) 192.168.50.103 02:50:a0:03:6f:11
+Nov 14 05:09:19 dnsmasq-dhcp[2115]: not giving name raspberrypi to the DHCP lease of 192.168.50.111 because the name exists in /etc/hosts with address 192.168.50.5
+Nov 14 05:13:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.124 02:50:a0:18:78:88
+Nov 14 05:13:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.124 02:50:a0:18:78:88 windows-desktop
+Nov 14 05:13:19 dnsmasq[2115]: DHCP windows-desktop is 192.168.50.124
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 vendor class: android-dhcp-12
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 client provides name: chromecast
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 DHCPDISCOVER(eth0) 02:50:a0:14:e4:1c
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 tags: eth0
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 DHCPOFFER(eth0) 192.168.50.120 02:50:a0:14:e4:1c
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 next server: 192.168.50.2
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 sent size:  1 option: 53 message-type  2
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 sent size:  4 option: 51 lease-time  1d
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 sent size:  4 option:  3 router  192.168.50.1
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 DHCPREQUEST(eth0) 192.168.50.120 02:50:a0:14:e4:1c
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 DHCPACK(eth0) 192.168.50.120 02:50:a0:14:e4:1c chromecast
+Nov 14 05:18:19 dnsmasq-dhcp[2115]: 1257116765 sent size:  4 option: 51 lease-time  1d
+Nov 14 05:18:19 dnsmasq[2115]: DHCP chromecast is 192.168.50.120
+Nov 14 05:28:19 dnsmasq-dhcp[2115]: 1289763779 DHCPINFORM(eth0) 192.168.50.122 02:50:a0:16:2e:d2
+Nov 14 05:28:19 dnsmasq-dhcp[2115]: 1289763779 DHCPACK(eth0) 192.168.50.122 02:50:a0:16:2e:d2 echo-dot
+Nov 14 05:36:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.121 02:50:a0:15:09:77
+Nov 14 05:36:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.121 02:50:a0:15:09:77 thermostat
+Nov 14 05:36:19 dnsmasq[2115]: DHCP thermostat is 192.168.50.121
+Nov 14 05:57:19 dnsmasq-dhcp[2115]: 1298910538 DHCPREQUEST(eth0) 192.168.50.123 02:50:a0:17:53:2d
+Nov 14 05:57:19 dnsmasq-dhcp[2115]: 1298910538 DHCPACK(eth0) 192.168.50.123 02:50:a0:17:53:2d guest-phone
+Nov 14 05:57:19 dnsmasq-dhcp[2115]: 1298910538 sent size:  4 option: 51 lease-time  1d
+Nov 14 05:57:19 dnsmasq[2115]: DHCP guest-phone is 192.168.50.123
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 vendor class: dhcpcd-10.0.6:Linux-6.6
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 client provides name: nas
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 DHCPDISCOVER(eth0) 02:50:a0:0a:72:8e
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 tags: eth0
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 DHCPOFFER(eth0) 192.168.50.110 02:50:a0:0a:72:8e
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 next server: 192.168.50.2
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 sent size:  1 option: 53 message-type  2
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 sent size:  4 option: 51 lease-time  1d
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 sent size:  4 option:  3 router  192.168.50.1
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 DHCPREQUEST(eth0) 192.168.50.110 02:50:a0:0a:72:8e
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 DHCPACK(eth0) 192.168.50.110 02:50:a0:0a:72:8e nas
+Nov 14 06:05:19 dnsmasq-dhcp[2115]: 1132357064 sent size:  4 option: 51 lease-time  1d
+Nov 14 06:05:19 dnsmasq[2115]: DHCP nas is 192.168.50.110
+Nov 14 06:33:19 dnsmasq-dhcp[2115]: 1105513272 DHCPREQUEST(eth0) 192.168.50.108 02:50:a0:08:28:d8
+Nov 14 06:33:19 dnsmasq-dhcp[2115]: 1105513272 DHCPACK(eth0) 192.168.50.108 02:50:a0:08:28:d8 roborock-s8
+Nov 14 06:33:19 dnsmasq-dhcp[2115]: 1105513272 sent size:  4 option: 51 lease-time  1d
+Nov 14 06:33:19 dnsmasq[2115]: DHCP roborock-s8 is 192.168.50.108
+Nov 14 06:43:19 dnsmasq-dhcp[2115]: 1149100943 DHCPREQUEST(eth0) 192.168.50.111 02:50:a0:0b:97:e9
+Nov 14 06:43:19 dnsmasq-dhcp[2115]: 1149100943 DHCPACK(eth0) 192.168.50.111 02:50:a0:0b:97:e9 raspberrypi
+Nov 14 06:43:19 dnsmasq-dhcp[2115]: 1149100943 sent size:  4 option: 51 lease-time  1d
+Nov 14 06:43:19 dnsmasq[2115]: DHCP raspberrypi is 192.168.50.111
+Nov 14 07:07:19 dnsmasq-dhcp[2115]: 1024347553 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 14 07:07:19 dnsmasq-dhcp[2115]: 1024347553 client provides name: iphone-mehmet
+Nov 14 07:07:19 dnsmasq-dhcp[2115]: 1024347553 DHCPDISCOVER(eth0) 02:50:a0:01:25:5b
+Nov 14 07:07:19 dnsmasq-dhcp[2115]: 1024347553 tags: eth0
+Nov 14 07:07:19 dnsmasq-dhcp[2115]: 1024347553 DHCPOFFER(eth0) 192.168.50.101 02:50:a0:01:25:5b
+Nov 14 07:07:19 dnsmasq-dhcp[2115]: 1024347553 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 14 07:07:19 dnsmasq-dhcp[2115]: 1024347553 next server: 192.168.50.2
+Nov 14 07:07:19 dnsmasq-dhcp[2115]: 1024347553 sent size:  1 option: 53 message-type  2
+Nov 14 07:07:19 dnsmasq-dhcp[2115]: 1024347553 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 14 07:07:19 dnsmasq-dhcp[2115]: 1024347553 sent size:  4 option: 51 lease-time  1d
+Nov 14 07:07:19 dnsmasq-dhcp[2115]: 1024347553 sent size:  4 option:  3 router  192.168.50.1
+Nov 14 07:07:19 dnsmasq-dhcp[2115]: 1024347553 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 14 07:07:19 dnsmasq-dhcp[2115]: 1024347553 DHCPREQUEST(eth0) 192.168.50.101 02:50:a0:01:25:5b
+Nov 14 07:07:19 dnsmasq-dhcp[2115]: 1024347553 DHCPACK(eth0) 192.168.50.101 02:50:a0:01:25:5b iphone-mehmet
+Nov 14 07:07:19 dnsmasq-dhcp[2115]: 1024347553 sent size:  4 option: 51 lease-time  1d
+Nov 14 07:07:19 dnsmasq[2115]: DHCP iphone-mehmet is 192.168.50.101
+Nov 14 07:12:19 dnsmasq-dhcp[2115]: DHCPDISCOVER(eth0) 02:50:a0:06:de:22
+Nov 14 07:12:19 dnsmasq-dhcp[2115]: DHCPOFFER(eth0) 192.168.50.106 02:50:a0:06:de:22
+Nov 14 07:12:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.106 02:50:a0:06:de:22
+Nov 14 07:12:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.106 02:50:a0:06:de:22 smart-tv
+Nov 14 07:12:19 dnsmasq[2115]: DHCP smart-tv is 192.168.50.106
+Nov 14 07:21:19 dnsmasq-dhcp[2115]: DHCPINFORM(eth0) 192.168.50.100 02:50:a0:00:00:00
+Nov 14 07:21:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.100 02:50:a0:00:00:00 laptop-ayse
+Nov 14 07:37:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.121 02:50:a0:15:09:77
+Nov 14 07:37:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.121 02:50:a0:15:09:77 thermostat
+Nov 14 07:37:19 dnsmasq[2115]: DHCP thermostat is 192.168.50.121
+Nov 14 07:55:19 dnsmasq-dhcp[2115]: 1098283691 DHCPREQUEST(eth0) 192.168.50.107 02:50:a0:07:03:7d
+Nov 14 07:55:19 dnsmasq-dhcp[2115]: 1098283691 DHCPACK(eth0) 192.168.50.107 02:50:a0:07:03:7d printer-hp
+Nov 14 07:55:19 dnsmasq-dhcp[2115]: 1098283691 sent size:  4 option: 51 lease-time  1d
+Nov 14 07:55:19 dnsmasq[2115]: DHCP printer-hp is 192.168.50.107
+Nov 14 08:00:19 dnsmasq-dhcp[2115]: 1300985015 DHCPREQUEST(eth0) 192.168.50.123 02:50:a0:17:53:2d
+Nov 14 08:00:19 dnsmasq-dhcp[2115]: 1300985015 DHCPACK(eth0) 192.168.50.123 02:50:a0:17:53:2d guest-phone
+Nov 14 08:00:19 dnsmasq-dhcp[2115]: 1300985015 sent size:  4 option: 51 lease-time  1d
+Nov 14 08:00:19 dnsmasq[2115]: DHCP guest-phone is 192.168.50.123
+Nov 14 08:08:19 dnsmasq-dhcp[2115]: 1041484275 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 14 08:08:19 dnsmasq-dhcp[2115]: 1041484275 client provides name: ipad-salon
+Nov 14 08:08:19 dnsmasq-dhcp[2115]: 1041484275 DHCPDISCOVER(eth0) 02:50:a0:02:4a:b6
+Nov 14 08:08:19 dnsmasq-dhcp[2115]: 1041484275 tags: eth0
+Nov 14 08:08:19 dnsmasq-dhcp[2115]: 1041484275 DHCPOFFER(eth0) 192.168.50.102 02:50:a0:02:4a:b6
+Nov 14 08:08:19 dnsmasq-dhcp[2115]: 1041484275 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 14 08:08:19 dnsmasq-dhcp[2115]: 1041484275 next server: 192.168.50.2
+Nov 14 08:08:19 dnsmasq-dhcp[2115]: 1041484275 sent size:  1 option: 53 message-type  2
+Nov 14 08:08:19 dnsmasq-dhcp[2115]: 1041484275 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 14 08:08:19 dnsmasq-dhcp[2115]: 1041484275 sent size:  4 option: 51 lease-time  1d
+Nov 14 08:08:19 dnsmasq-dhcp[2115]: 1041484275 sent size:  4 option:  3 router  192.168.50.1
+Nov 14 08:08:19 dnsmasq-dhcp[2115]: 1041484275 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 14 08:08:19 dnsmasq-dhcp[2115]: 1041484275 DHCPREQUEST(eth0) 192.168.50.102 02:50:a0:02:4a:b6
+Nov 14 08:08:19 dnsmasq-dhcp[2115]: 1041484275 DHCPACK(eth0) 192.168.50.102 02:50:a0:02:4a:b6 ipad-salon
+Nov 14 08:08:19 dnsmasq-dhcp[2115]: 1041484275 sent size:  4 option: 51 lease-time  1d
+Nov 14 08:08:19 dnsmasq[2115]: DHCP ipad-salon is 192.168.50.102
+Nov 14 08:33:19 dnsmasq-dhcp[2115]: 1029015431 available DHCP range: 192.168.50.100 -- 192.168.50.199
+Nov 14 08:33:19 dnsmasq-dhcp[2115]: 1029015431 client provides name: iphone-mehmet
+Nov 14 08:33:19 dnsmasq-dhcp[2115]: 1029015431 DHCPDISCOVER(eth0) 02:50:a0:01:25:5b
+Nov 14 08:33:19 dnsmasq-dhcp[2115]: 1029015431 tags: eth0
+Nov 14 08:33:19 dnsmasq-dhcp[2115]: 1029015431 DHCPOFFER(eth0) 192.168.50.101 02:50:a0:01:25:5b
+Nov 14 08:33:19 dnsmasq-dhcp[2115]: 1029015431 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name, 28:broadcast, 51:lease-time
+Nov 14 08:33:19 dnsmasq-dhcp[2115]: 1029015431 next server: 192.168.50.2
+Nov 14 08:33:19 dnsmasq-dhcp[2115]: 1029015431 sent size:  1 option: 53 message-type  2
+Nov 14 08:33:19 dnsmasq-dhcp[2115]: 1029015431 sent size:  4 option: 54 server-identifier  192.168.50.2
+Nov 14 08:33:19 dnsmasq-dhcp[2115]: 1029015431 sent size:  4 option: 51 lease-time  1d
+Nov 14 08:33:19 dnsmasq-dhcp[2115]: 1029015431 sent size:  4 option:  3 router  192.168.50.1
+Nov 14 08:33:19 dnsmasq-dhcp[2115]: 1029015431 sent size:  4 option:  6 dns-server  192.168.50.2
+Nov 14 08:33:19 dnsmasq-dhcp[2115]: 1029015431 DHCPREQUEST(eth0) 192.168.50.101 02:50:a0:01:25:5b
+Nov 14 08:33:19 dnsmasq-dhcp[2115]: 1029015431 DHCPACK(eth0) 192.168.50.101 02:50:a0:01:25:5b iphone-mehmet
+Nov 14 08:33:19 dnsmasq-dhcp[2115]: 1029015431 sent size:  4 option: 51 lease-time  1d
+Nov 14 08:33:19 dnsmasq[2115]: DHCP iphone-mehmet is 192.168.50.101
+Nov 14 09:09:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.118 02:50:a0:12:9a:66
+Nov 14 09:09:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.118 02:50:a0:12:9a:66 kindle
+Nov 14 09:09:19 dnsmasq[2115]: DHCP kindle is 192.168.50.118
+Nov 14 09:30:19 dnsmasq-dhcp[2115]: DHCPINFORM(eth0) 192.168.50.103 02:50:a0:03:6f:11
+Nov 14 09:30:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.103 02:50:a0:03:6f:11 android-ali
+Nov 14 09:37:19 dnsmasq-dhcp[2115]: DHCPDISCOVER(eth0) 02:50:a0:09:4d:33
+Nov 14 09:37:19 dnsmasq-dhcp[2115]: DHCPOFFER(eth0) 192.168.50.109 02:50:a0:09:4d:33
+Nov 14 09:37:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.109 02:50:a0:09:4d:33
+Nov 14 09:37:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.109 02:50:a0:09:4d:33 hue-bridge
+Nov 14 09:37:19 dnsmasq[2115]: DHCP hue-bridge is 192.168.50.109
+Nov 14 09:43:19 dnsmasq-dhcp[2115]: 1304732165 DHCPREQUEST(eth0) 192.168.50.123 02:50:a0:17:53:2d
+Nov 14 09:43:19 dnsmasq-dhcp[2115]: 1304732165 DHCPACK(eth0) 192.168.50.123 02:50:a0:17:53:2d guest-phone
+Nov 14 09:43:19 dnsmasq-dhcp[2115]: 1304732165 sent size:  4 option: 51 lease-time  1d
+Nov 14 09:43:19 dnsmasq[2115]: DHCP guest-phone is 192.168.50.123
+Nov 14 09:44:19 dnsmasq-dhcp[2115]: 1031501734 DHCPREQUEST(eth0) 192.168.50.101 02:50:a0:01:25:5b
+Nov 14 09:44:19 dnsmasq-dhcp[2115]: 1031501734 DHCPACK(eth0) 192.168.50.101 02:50:a0:01:25:5b iphone-mehmet
+Nov 14 09:44:19 dnsmasq-dhcp[2115]: 1031501734 sent size:  4 option: 51 lease-time  1d
+Nov 14 09:44:19 dnsmasq[2115]: DHCP iphone-mehmet is 192.168.50.101
+Nov 14 09:46:19 dnsmasq-dhcp[2115]: 1100209758 DHCPRELEASE(eth0) 192.168.50.107 02:50:a0:07:03:7d
+Nov 14 09:54:19 dnsmasq-dhcp[2115]: 1185725306 DHCPINFORM(eth0) 192.168.50.114 02:50:a0:0e:06:fa
+Nov 14 09:54:19 dnsmasq-dhcp[2115]: 1185725306 DHCPACK(eth0) 192.168.50.114 02:50:a0:0e:06:fa shelly-plug-1
+Nov 14 10:48:19 dnsmasq-dhcp[2115]: 1210874805 DHCPREQUEST(eth0) 192.168.50.116 02:50:a0:10:50:b0
+Nov 14 10:48:19 dnsmasq-dhcp[2115]: 1210874805 DHCPACK(eth0) 192.168.50.116 02:50:a0:10:50:b0 ring-doorbell
+Nov 14 10:48:19 dnsmasq-dhcp[2115]: 1210874805 sent size:  4 option: 51 lease-time  1d
+Nov 14 10:48:19 dnsmasq[2115]: DHCP ring-doorbell is 192.168.50.116
+Nov 14 11:02:19 dnsmasq-dhcp[2115]: 1187148804 DHCPREQUEST(eth0) 192.168.50.114 02:50:a0:0e:06:fa
+Nov 14 11:02:19 dnsmasq-dhcp[2115]: 1225684092 DHCPREQUEST(eth0) 192.168.50.117 02:50:a0:11:75:0b
+Nov 14 11:02:19 dnsmasq-dhcp[2115]: 1187148804 DHCPACK(eth0) 192.168.50.114 02:50:a0:0e:06:fa shelly-plug-1
+Nov 14 11:02:19 dnsmasq-dhcp[2115]: 1187148804 sent size:  4 option: 51 lease-time  1d
+Nov 14 11:02:19 dnsmasq-dhcp[2115]: 1225684092 DHCPACK(eth0) 192.168.50.117 02:50:a0:11:75:0b work-laptop
+Nov 14 11:02:19 dnsmasq-dhcp[2115]: 1225684092 sent size:  4 option: 51 lease-time  1d
+Nov 14 11:02:19 dnsmasq[2115]: DHCP shelly-plug-1 is 192.168.50.114
+Nov 14 11:02:19 dnsmasq[2115]: DHCP work-laptop is 192.168.50.117
+Nov 14 11:26:19 dnsmasq-dhcp[2115]: 1169187436 DHCPREQUEST(eth0) 192.168.50.113 02:50:a0:0d:e1:9f
+Nov 14 11:26:19 dnsmasq-dhcp[2115]: 1169187436 DHCPACK(eth0) 192.168.50.113 02:50:a0:0d:e1:9f xbox
+Nov 14 11:26:19 dnsmasq-dhcp[2115]: 1169187436 sent size:  4 option: 51 lease-time  1d
+Nov 14 11:26:19 dnsmasq[2115]: DHCP xbox is 192.168.50.113
+Nov 14 11:37:19 dnsmasq-dhcp[2115]: 1257461137 DHCPREQUEST(eth0) 192.168.50.120 02:50:a0:14:e4:1c
+Nov 14 11:37:19 dnsmasq-dhcp[2115]: 1257461137 DHCPACK(eth0) 192.168.50.120 02:50:a0:14:e4:1c chromecast
+Nov 14 11:37:19 dnsmasq-dhcp[2115]: 1257461137 sent size:  4 option: 51 lease-time  1d
+Nov 14 11:37:19 dnsmasq[2115]: DHCP chromecast is 192.168.50.120
+Nov 14 11:38:19 dnsmasq-dhcp[2115]: 1248163008 DHCPREQUEST(eth0) 192.168.50.119 02:50:a0:13:bf:c1
+Nov 14 11:38:19 dnsmasq-dhcp[2115]: 1248163008 DHCPACK(eth0) 192.168.50.119 02:50:a0:13:bf:c1 sonos-kitchen
+Nov 14 11:38:19 dnsmasq-dhcp[2115]: 1248163008 sent size:  4 option: 51 lease-time  1d
+Nov 14 11:38:19 dnsmasq[2115]: DHCP sonos-kitchen is 192.168.50.119
+Nov 14 11:49:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.124 02:50:a0:18:78:88
+Nov 14 11:49:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.124 02:50:a0:18:78:88 windows-desktop
+Nov 14 11:49:19 dnsmasq[2115]: DHCP windows-desktop is 192.168.50.124
+Nov 14 12:07:19 dnsmasq-dhcp[2115]: DHCPREQUEST(eth0) 192.168.50.100 02:50:a0:00:00:00
+Nov 14 12:07:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.100 02:50:a0:00:00:00 laptop-ayse
+Nov 14 12:07:19 dnsmasq[2115]: DHCP laptop-ayse is 192.168.50.100
+Nov 14 12:12:19 dnsmasq-dhcp[2115]: DHCPINFORM(eth0) 192.168.50.121 02:50:a0:15:09:77
+Nov 14 12:12:19 dnsmasq-dhcp[2115]: DHCPACK(eth0) 192.168.50.121 02:50:a0:15:09:77 thermostat

@@ -1,0 +1,233 @@
+<dashboard version="2" theme="light">
+  <label>Data &amp; CIM Check</label>
+  <description>Which Pi-hole data is arriving and how it maps to the CIM Network_Resolution and Network_Sessions data models.</description>
+  <definition><![CDATA[
+{
+  "title": "Data & CIM Check",
+  "description": "Which Pi-hole data is arriving and how it maps to the CIM Network_Resolution and Network_Sessions data models.",
+  "inputs": {
+    "input_time": {
+      "type": "input.timerange",
+      "title": "Time range",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      }
+    },
+    "input_host": {
+      "type": "input.dropdown",
+      "title": "Pi-hole server",
+      "options": {
+        "items": ">frame(label, value) | prepend(formattedStatics) | objects()",
+        "token": "host",
+        "defaultValue": "*"
+      },
+      "dataSources": {
+        "primary": "ds_hosts"
+      },
+      "context": {
+        "formattedConfig": {
+          "number": {
+            "prefix": ""
+          }
+        },
+        "formattedStatics": ">statics | formatByType(formattedConfig)",
+        "statics": [
+          [
+            "All"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "label": ">primary | seriesByName(\"host\") | renameSeries(\"label\") | formatByType(formattedConfig)",
+        "value": ">primary | seriesByName(\"host\") | renameSeries(\"value\") | formatByType(formattedConfig)"
+      }
+    }
+  },
+  "dataSources": {
+    "ds_hosts": {
+      "type": "ds.search",
+      "name": "Pi-hole hosts",
+      "options": {
+        "query": "| tstats count where `pihole_index` sourcetype=pihole:* by host | fields host | sort host"
+      }
+    },
+    "ds_1": {
+      "type": "ds.search",
+      "name": "Pi-hole data by sourcetype",
+      "options": {
+        "query": "| tstats count latest(_time) as last_event where `pihole_index` sourcetype=pihole* by host sourcetype | eval age_minutes=round((now()-last_event)/60, 1), expected_max=case(sourcetype=\"pihole:api:query\", 10, like(sourcetype, \"pihole:api:%\") AND sourcetype!=\"pihole:api:message\", 15, true(), null()) | eval freshness=case(isnull(expected_max), \"-\", age_minutes>expected_max, \"STALE: check the input and _internal logs\", true(), \"OK\") | eval last_event=strftime(last_event, \"%F %T\") | table host sourcetype count last_event age_minutes freshness | sort host sourcetype"
+      }
+    },
+    "ds_2": {
+      "type": "ds.search",
+      "name": "Network_Resolution (DNS) data model",
+      "options": {
+        "query": "| tstats `pihole_summariesonly` count from datamodel=Network_Resolution.DNS where nodename=DNS sourcetype=pihole* by sourcetype DNS.message_type DNS.reply_code | sort sourcetype"
+      }
+    },
+    "ds_3": {
+      "type": "ds.search",
+      "name": "Network_Sessions (DHCP) data model",
+      "options": {
+        "query": "| tstats `pihole_summariesonly` count from datamodel=Network_Sessions.All_Sessions where nodename=All_Sessions.DHCP sourcetype=pihole* by sourcetype All_Sessions.signature | sort sourcetype"
+      }
+    },
+    "ds_4": {
+      "type": "ds.search",
+      "name": "CIM field coverage (DNS)",
+      "options": {
+        "query": "`pihole_index` sourcetype IN (pihole:api:query, pihole:dns) tag=dns host=\"$host$\" | head 5000 | fieldsummary query src src_ip dest record_type query_type message_type reply_code reply_code_id response_time duration answer transaction_id vendor_product dvc action | table field count distinct_count values"
+      }
+    }
+  },
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.table",
+      "title": "Pi-hole data by sourcetype",
+      "dataSources": {
+        "primary": "ds_1"
+      },
+      "options": {
+        "count": 20
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_2": {
+      "type": "splunk.table",
+      "title": "Network_Resolution (DNS) data model",
+      "dataSources": {
+        "primary": "ds_2"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_3": {
+      "type": "splunk.table",
+      "title": "Network_Sessions (DHCP) data model",
+      "dataSources": {
+        "primary": "ds_3"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_4": {
+      "type": "splunk.table",
+      "title": "CIM field coverage (DNS)",
+      "dataSources": {
+        "primary": "ds_4"
+      },
+      "options": {
+        "count": 20
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    }
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "earliest": "$global_time.earliest$",
+            "latest": "$global_time.latest$"
+          }
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "grid",
+    "options": {
+      "width": 1440,
+      "height": 1180
+    },
+    "structure": [
+      {
+        "item": "viz_1",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 380
+        }
+      },
+      {
+        "item": "viz_2",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 380,
+          "w": 720,
+          "h": 320
+        }
+      },
+      {
+        "item": "viz_3",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 380,
+          "w": 720,
+          "h": 320
+        }
+      },
+      {
+        "item": "viz_4",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 700,
+          "w": 1440,
+          "h": 480
+        }
+      }
+    ],
+    "globalInputs": [
+      "input_time",
+      "input_host"
+    ]
+  }
+}
+  ]]></definition>
+  <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+  ]]></meta>
+</dashboard>

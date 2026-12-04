@@ -1,0 +1,5 @@
+splunktaucclib>=6.6,<9
+# splunk-sdk 3.x needs Python 3.13 (Splunk 10.2+ runtime)
+splunk-sdk>=3.0.1,<4
+# solnlib 7+ pulls grpcio/opentelemetry (native binaries); 6.x is pure Python
+solnlib>=6.0,<7

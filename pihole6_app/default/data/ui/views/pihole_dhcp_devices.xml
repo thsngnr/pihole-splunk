@@ -1,0 +1,572 @@
+<dashboard version="2" theme="light">
+  <label>DHCP &amp; Devices</label>
+  <description>Pi-hole DHCP server: leases, DHCPv4/v6 transactions, failures, client vendors and the network table.</description>
+  <definition><![CDATA[
+{
+  "title": "DHCP & Devices",
+  "description": "Pi-hole DHCP server: leases, DHCPv4/v6 transactions, failures, client vendors and the network table.",
+  "inputs": {
+    "input_time": {
+      "type": "input.timerange",
+      "title": "Time range",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      }
+    },
+    "input_host": {
+      "type": "input.dropdown",
+      "title": "Pi-hole server",
+      "options": {
+        "items": ">frame(label, value) | prepend(formattedStatics) | objects()",
+        "token": "host",
+        "defaultValue": "*"
+      },
+      "dataSources": {
+        "primary": "ds_hosts"
+      },
+      "context": {
+        "formattedConfig": {
+          "number": {
+            "prefix": ""
+          }
+        },
+        "formattedStatics": ">statics | formatByType(formattedConfig)",
+        "statics": [
+          [
+            "All"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "label": ">primary | seriesByName(\"host\") | renameSeries(\"label\") | formatByType(formattedConfig)",
+        "value": ">primary | seriesByName(\"host\") | renameSeries(\"value\") | formatByType(formattedConfig)"
+      }
+    }
+  },
+  "dataSources": {
+    "ds_hosts": {
+      "type": "ds.search",
+      "name": "Pi-hole hosts",
+      "options": {
+        "query": "| tstats count where `pihole_index` sourcetype=pihole:* by host | fields host | sort host"
+      }
+    },
+    "ds_2": {
+      "type": "ds.search",
+      "name": "Leases granted (ACK/REPLY)",
+      "options": {
+        "query": "`pihole_dhcp` host=\"$host$\" signature IN (DHCPACK, DHCPREPLY) | stats count"
+      }
+    },
+    "ds_3": {
+      "type": "ds.search",
+      "name": "Distinct DHCP clients",
+      "options": {
+        "query": "`pihole_dhcp` host=\"$host$\" signature IN (DHCPACK, DHCPREPLY) | stats dc(dest) as clients"
+      }
+    },
+    "ds_4": {
+      "type": "ds.search",
+      "name": "Failures (NAK / DECLINE / no address)",
+      "options": {
+        "query": "`pihole_dhcp` host=\"$host$\" (signature IN (DHCPNAK, DHCPDECLINE) OR action=failure) | stats count"
+      }
+    },
+    "ds_5": {
+      "type": "ds.search",
+      "name": "Active leases (API)",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:dhcp earliest=-2h | eventstats max(_time) as t by host | where _time=t | stats count as leases"
+      }
+    },
+    "ds_6": {
+      "type": "ds.search",
+      "name": "Known devices (API)",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:device earliest=-24h | dedup host hwaddr | stats count"
+      }
+    },
+    "ds_7": {
+      "type": "ds.search",
+      "name": "DHCP messages over time",
+      "options": {
+        "query": "`pihole_dhcp` host=\"$host$\" signature=DHCP* | timechart limit=0 count by signature"
+      }
+    },
+    "ds_8": {
+      "type": "ds.search",
+      "name": "Client vendor classes (dhcp.logging)",
+      "options": {
+        "query": "`pihole_dhcp` host=\"$host$\" vendor_class=* | stats dc(transaction_id) as transactions by vendor_class | sort - transactions"
+      }
+    },
+    "ds_9": {
+      "type": "ds.search",
+      "name": "Current leases (from DHCP log)",
+      "options": {
+        "query": "`pihole_dhcp` host=\"$host$\" signature IN (DHCPACK, DHCPREPLY) dest_ip=* | eval client=coalesce(dest_mac, duid) | stats latest(_time) as last_ack latest(dest_ip) as ip latest(dest_nt_host) as hostname latest(dhcp_version) as dhcp_version latest(interface) as interface count as acks by host client | join type=left host client [search `pihole_dhcp` host=\"$host$\" signature=DHCPRELEASE | eval client=coalesce(dest_mac, duid) | stats latest(_time) as last_release by host client] | where isnull(last_release) OR last_release < last_ack | eval last_ack=strftime(last_ack, \"%F %T\") | table host client ip hostname dhcp_version interface acks last_ack | sort host ip"
+      }
+    },
+    "ds_10": {
+      "type": "ds.search",
+      "name": "Failures and conflicts",
+      "options": {
+        "query": "`pihole_dhcp` host=\"$host$\" (signature IN (DHCPNAK, DHCPDECLINE) OR action=failure OR conflict_name=* OR bad_interface=*) | eval detail=coalesce(reason, if(isnotnull(conflict_name), \"name conflict: \".conflict_name.\" for \".conflict_ip, null()), if(isnotnull(bad_interface), \"packet on interface without address: \".bad_interface, null())) | sort - _time | eval time=strftime(_time, \"%F %T\") | table time host signature interface dest_ip dest_mac detail"
+      }
+    },
+    "ds_11": {
+      "type": "ds.search",
+      "name": "New DHCP clients (first DISCOVER/SOLICIT in range)",
+      "options": {
+        "query": "`pihole_dhcp` host=\"$host$\" signature IN (DHCPDISCOVER, DHCPSOLICIT) | eval client=coalesce(dest_mac, duid) | stats min(_time) as first_seen by host client | sort - first_seen | eval first_seen=strftime(first_seen, \"%F %T\")"
+      }
+    },
+    "ds_12": {
+      "type": "ds.search",
+      "name": "DHCP transactions (dhcp.logging: xid, vendor, requested name, lease)",
+      "options": {
+        "query": "`pihole_dhcp` host=\"$host$\" transaction_id=* | stats min(_time) as start values(signature) as messages latest(dest_ip) as ip latest(dest_mac) as mac latest(client_provided_name) as requested_name latest(dest_nt_host) as hostname latest(vendor_class) as vendor_class latest(lease_time) as lease_time latest(lease_scope) as lease_scope by host transaction_id | sort - start | head 500 | eval start=strftime(start, \"%F %T\") | table start host transaction_id messages ip mac requested_name hostname vendor_class lease_time lease_scope"
+      }
+    },
+    "ds_13": {
+      "type": "ds.search",
+      "name": "Current leases (API)",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:dhcp | eventstats max(_time) as t by host | where _time=t | eval expires=if(expires=0, \"never\", strftime(expires, \"%F %T\")) | table host ip hwaddr name expires clientid | sort host ip"
+      }
+    },
+    "ds_14": {
+      "type": "ds.search",
+      "name": "Network devices (API)",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:device | dedup host hwaddr | eval lastQuery=if(lastQuery>0, strftime(lastQuery, \"%F %T\"), \"-\") | table host hwaddr macVendor ips{}.ip ips{}.name numQueries lastQuery | sort - numQueries"
+      }
+    }
+  },
+  "visualizations": {
+    "viz_md_1": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "DHCP log panels need the pihole.log file input and Pi-hole's DHCP server enabled. Panels marked (API) come from the REST API input. Empty panels mean that source is not collected.",
+        "fontSize": "small"
+      }
+    },
+    "viz_2": {
+      "type": "splunk.singlevalue",
+      "title": "Leases granted (ACK/REPLY)",
+      "dataSources": {
+        "primary": "ds_2"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_3": {
+      "type": "splunk.singlevalue",
+      "title": "Distinct DHCP clients",
+      "dataSources": {
+        "primary": "ds_3"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_4": {
+      "type": "splunk.singlevalue",
+      "title": "Failures (NAK / DECLINE / no address)",
+      "dataSources": {
+        "primary": "ds_4"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_5": {
+      "type": "splunk.singlevalue",
+      "title": "Active leases (API)",
+      "dataSources": {
+        "primary": "ds_5"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_6": {
+      "type": "splunk.singlevalue",
+      "title": "Known devices (API)",
+      "dataSources": {
+        "primary": "ds_6"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_7": {
+      "type": "splunk.column",
+      "title": "DHCP messages over time",
+      "dataSources": {
+        "primary": "ds_7"
+      },
+      "options": {
+        "stackMode": "stacked",
+        "legendDisplay": "bottom"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_8": {
+      "type": "splunk.pie",
+      "title": "Client vendor classes (dhcp.logging)",
+      "dataSources": {
+        "primary": "ds_8"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_9": {
+      "type": "splunk.table",
+      "title": "Current leases (from DHCP log)",
+      "dataSources": {
+        "primary": "ds_9"
+      },
+      "options": {
+        "count": 15
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_10": {
+      "type": "splunk.table",
+      "title": "Failures and conflicts",
+      "dataSources": {
+        "primary": "ds_10"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_11": {
+      "type": "splunk.table",
+      "title": "New DHCP clients (first DISCOVER/SOLICIT in range)",
+      "dataSources": {
+        "primary": "ds_11"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_12": {
+      "type": "splunk.table",
+      "title": "DHCP transactions (dhcp.logging: xid, vendor, requested name, lease)",
+      "dataSources": {
+        "primary": "ds_12"
+      },
+      "options": {
+        "count": 15
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_13": {
+      "type": "splunk.table",
+      "title": "Current leases (API)",
+      "dataSources": {
+        "primary": "ds_13"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_14": {
+      "type": "splunk.table",
+      "title": "Network devices (API)",
+      "dataSources": {
+        "primary": "ds_14"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    }
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "earliest": "$global_time.earliest$",
+            "latest": "$global_time.latest$"
+          }
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "grid",
+    "options": {
+      "width": 1440,
+      "height": 2150
+    },
+    "structure": [
+      {
+        "item": "viz_md_1",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 50
+        }
+      },
+      {
+        "item": "viz_2",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 50,
+          "w": 288,
+          "h": 120
+        }
+      },
+      {
+        "item": "viz_3",
+        "type": "block",
+        "position": {
+          "x": 288,
+          "y": 50,
+          "w": 288,
+          "h": 120
+        }
+      },
+      {
+        "item": "viz_4",
+        "type": "block",
+        "position": {
+          "x": 576,
+          "y": 50,
+          "w": 288,
+          "h": 120
+        }
+      },
+      {
+        "item": "viz_5",
+        "type": "block",
+        "position": {
+          "x": 864,
+          "y": 50,
+          "w": 288,
+          "h": 120
+        }
+      },
+      {
+        "item": "viz_6",
+        "type": "block",
+        "position": {
+          "x": 1152,
+          "y": 50,
+          "w": 288,
+          "h": 120
+        }
+      },
+      {
+        "item": "viz_7",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 170,
+          "w": 864,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_8",
+        "type": "block",
+        "position": {
+          "x": 864,
+          "y": 170,
+          "w": 576,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_9",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 470,
+          "w": 1440,
+          "h": 440
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 910,
+          "w": 720,
+          "h": 360
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 910,
+          "w": 720,
+          "h": 360
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 1270,
+          "w": 1440,
+          "h": 460
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 1730,
+          "w": 720,
+          "h": 420
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 1730,
+          "w": 720,
+          "h": 420
+        }
+      }
+    ],
+    "globalInputs": [
+      "input_time",
+      "input_host"
+    ]
+  }
+}
+  ]]></definition>
+  <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+  ]]></meta>
+</dashboard>

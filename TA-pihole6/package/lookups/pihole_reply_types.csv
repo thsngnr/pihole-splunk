@@ -1,0 +1,15 @@
+reply_type,reply_type_description,reply_code,reply_code_id
+UNKNOWN,No reply yet,,
+NODATA,Empty answer (NOERROR without records),NoError,0
+NXDOMAIN,Domain does not exist,NXDomain,3
+CNAME,CNAME record,NoError,0
+IP,IP address,NoError,0
+DOMAIN,Domain name (e.g. PTR),NoError,0
+RRNAME,Resource record name,NoError,0
+SERVFAIL,Server failure,ServFail,2
+REFUSED,Refused,Refused,5
+NOTIMP,Not implemented,NotImp,4
+OTHER,Other reply,NoError,0
+DNSSEC,DNSSEC record,NoError,0
+NONE,No reply (query dropped),,
+BLOB,Binary data,NoError,0

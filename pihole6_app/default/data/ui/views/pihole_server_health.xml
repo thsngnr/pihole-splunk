@@ -1,0 +1,416 @@
+<dashboard version="2" theme="light">
+  <label>Server Health</label>
+  <description>Versions, blocking status, gravity, resources, upstreams and FTL log messages.</description>
+  <definition><![CDATA[
+{
+  "title": "Server Health",
+  "description": "Versions, blocking status, gravity, resources, upstreams and FTL log messages.",
+  "inputs": {
+    "input_time": {
+      "type": "input.timerange",
+      "title": "Time range",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      }
+    },
+    "input_host": {
+      "type": "input.dropdown",
+      "title": "Pi-hole server",
+      "options": {
+        "items": ">frame(label, value) | prepend(formattedStatics) | objects()",
+        "token": "host",
+        "defaultValue": "*"
+      },
+      "dataSources": {
+        "primary": "ds_hosts"
+      },
+      "context": {
+        "formattedConfig": {
+          "number": {
+            "prefix": ""
+          }
+        },
+        "formattedStatics": ">statics | formatByType(formattedConfig)",
+        "statics": [
+          [
+            "All"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "label": ">primary | seriesByName(\"host\") | renameSeries(\"label\") | formatByType(formattedConfig)",
+        "value": ">primary | seriesByName(\"host\") | renameSeries(\"value\") | formatByType(formattedConfig)"
+      }
+    }
+  },
+  "dataSources": {
+    "ds_hosts": {
+      "type": "ds.search",
+      "name": "Pi-hole hosts",
+      "options": {
+        "query": "| tstats count where `pihole_index` sourcetype=pihole:* by host | fields host | sort host"
+      }
+    },
+    "ds_1": {
+      "type": "ds.search",
+      "name": "Pi-hole servers",
+      "options": {
+        "query": "(`pihole_index` host=\"$host$\" sourcetype=pihole:api:info endpoint=info/version) OR (`pihole_index` host=\"$host$\" sourcetype=pihole:api:summary) OR (`pihole_index` host=\"$host$\" sourcetype=pihole:api:blocking) OR (`pihole_index` host=\"$host$\" sourcetype=pihole:api:system endpoint=info/system) | stats latest(version.core.local.version) as core latest(version.ftl.local.version) as ftl latest(version.web.local.version) as web latest(version.core.remote.version) as core_latest latest(version.ftl.remote.version) as ftl_latest latest(blocking) as blocking latest(gravity.domains_being_blocked) as gravity_domains latest(gravity.last_update) as gravity_updated latest(system.uptime) as uptime by host | eval update_available=if(core!=core_latest OR ftl!=ftl_latest, \"yes\", \"no\"), gravity_updated=strftime(gravity_updated, \"%F %T\"), uptime=tostring(uptime, \"duration\")"
+      }
+    },
+    "ds_2": {
+      "type": "ds.search",
+      "name": "CPU load (%)",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:system endpoint=info/system | timechart avg(system.cpu.%cpu) as cpu_percent avg(system.ftl.%cpu) as ftl_cpu_percent"
+      }
+    },
+    "ds_3": {
+      "type": "ds.search",
+      "name": "Memory used (%)",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:system endpoint=info/system | timechart avg(system.memory.ram.%used) as ram_percent avg(system.ftl.%mem) as ftl_mem_percent"
+      }
+    },
+    "ds_4": {
+      "type": "ds.search",
+      "name": "CPU temperature",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:system endpoint=info/sensors | timechart avg(sensors.cpu_temp) by host"
+      }
+    },
+    "ds_5": {
+      "type": "ds.search",
+      "name": "Queries per minute (FTL)",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:system endpoint=info/ftl | timechart avg(ftl.query_frequency) as queries_per_minute by host"
+      }
+    },
+    "ds_6": {
+      "type": "ds.search",
+      "name": "Upstream servers",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:upstreams | stats latest(count) as queries latest(statistics.response) as avg_response_s latest(statistics.variance) as variance by host name ip port | eval avg_response_ms=round(avg_response_s*1000,1), variance=round(variance,6) | fields - avg_response_s | sort - queries"
+      }
+    },
+    "ds_7": {
+      "type": "ds.search",
+      "name": "FTL log messages by level",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:ftl | timechart limit=0 count by log_level"
+      }
+    },
+    "ds_8": {
+      "type": "ds.search",
+      "name": "FTL warnings and errors",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:ftl log_level IN (WARNING, WARN, ERR, ERROR, CRIT) | stats count latest(_time) as last_seen by host log_level message | sort - last_seen | eval last_seen=strftime(last_seen, \"%F %T\")"
+      }
+    },
+    "ds_9": {
+      "type": "ds.search",
+      "name": "Pi-hole diagnosis messages",
+      "options": {
+        "query": "`pihole_index` host=\"$host$\" sourcetype=pihole:api:message | sort - _time | eval time=strftime(_time, \"%F %T\") | table time host type plain"
+      }
+    }
+  },
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.table",
+      "title": "Pi-hole servers",
+      "dataSources": {
+        "primary": "ds_1"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_2": {
+      "type": "splunk.line",
+      "title": "CPU load (%)",
+      "dataSources": {
+        "primary": "ds_2"
+      },
+      "options": {
+        "legendDisplay": "bottom"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_3": {
+      "type": "splunk.line",
+      "title": "Memory used (%)",
+      "dataSources": {
+        "primary": "ds_3"
+      },
+      "options": {
+        "legendDisplay": "bottom"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_4": {
+      "type": "splunk.line",
+      "title": "CPU temperature",
+      "dataSources": {
+        "primary": "ds_4"
+      },
+      "options": {
+        "legendDisplay": "bottom"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_5": {
+      "type": "splunk.line",
+      "title": "Queries per minute (FTL)",
+      "dataSources": {
+        "primary": "ds_5"
+      },
+      "options": {
+        "legendDisplay": "bottom"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_6": {
+      "type": "splunk.table",
+      "title": "Upstream servers",
+      "dataSources": {
+        "primary": "ds_6"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_7": {
+      "type": "splunk.column",
+      "title": "FTL log messages by level",
+      "dataSources": {
+        "primary": "ds_7"
+      },
+      "options": {
+        "stackMode": "stacked",
+        "legendDisplay": "bottom"
+      },
+      "description": "Needs the FTL.log file input (Universal Forwarder on the Pi-hole host). Empty when only the REST API input is used.",
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_8": {
+      "type": "splunk.table",
+      "title": "FTL warnings and errors",
+      "dataSources": {
+        "primary": "ds_8"
+      },
+      "options": {
+        "count": 10
+      },
+      "description": "Needs the FTL.log file input (Universal Forwarder on the Pi-hole host). Empty when only the REST API input is used.",
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_9": {
+      "type": "splunk.table",
+      "title": "Pi-hole diagnosis messages",
+      "dataSources": {
+        "primary": "ds_9"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    }
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "earliest": "$global_time.earliest$",
+            "latest": "$global_time.latest$"
+          }
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "grid",
+    "options": {
+      "width": 1440,
+      "height": 1400
+    },
+    "structure": [
+      {
+        "item": "viz_1",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 220
+        }
+      },
+      {
+        "item": "viz_2",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 220,
+          "w": 480,
+          "h": 280
+        }
+      },
+      {
+        "item": "viz_3",
+        "type": "block",
+        "position": {
+          "x": 480,
+          "y": 220,
+          "w": 480,
+          "h": 280
+        }
+      },
+      {
+        "item": "viz_4",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 220,
+          "w": 480,
+          "h": 280
+        }
+      },
+      {
+        "item": "viz_5",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 500,
+          "w": 720,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_6",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 500,
+          "w": 720,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_7",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 800,
+          "w": 720,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_8",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 800,
+          "w": 720,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_9",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 1100,
+          "w": 1440,
+          "h": 300
+        }
+      }
+    ],
+    "globalInputs": [
+      "input_time",
+      "input_host"
+    ]
+  }
+}
+  ]]></definition>
+  <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+  ]]></meta>
+</dashboard>

@@ -1,0 +1,783 @@
+<dashboard version="2" theme="light">
+  <label>Pi-hole Overview</label>
+  <description>DNS activity across all Pi-hole v6 servers: volume, blocking, clients and domains.</description>
+  <definition><![CDATA[
+{
+  "title": "Pi-hole Overview",
+  "description": "DNS activity across all Pi-hole v6 servers: volume, blocking, clients and domains.",
+  "inputs": {
+    "input_time": {
+      "type": "input.timerange",
+      "title": "Time range",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      }
+    },
+    "input_host": {
+      "type": "input.dropdown",
+      "title": "Pi-hole server",
+      "options": {
+        "items": ">frame(label, value) | prepend(formattedStatics) | objects()",
+        "token": "host",
+        "defaultValue": "*"
+      },
+      "dataSources": {
+        "primary": "ds_hosts"
+      },
+      "context": {
+        "formattedConfig": {
+          "number": {
+            "prefix": ""
+          }
+        },
+        "formattedStatics": ">statics | formatByType(formattedConfig)",
+        "statics": [
+          [
+            "All"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "label": ">primary | seriesByName(\"host\") | renameSeries(\"label\") | formatByType(formattedConfig)",
+        "value": ">primary | seriesByName(\"host\") | renameSeries(\"value\") | formatByType(formattedConfig)"
+      }
+    }
+  },
+  "dataSources": {
+    "ds_hosts": {
+      "type": "ds.search",
+      "name": "Pi-hole hosts",
+      "options": {
+        "query": "| tstats count where `pihole_index` sourcetype=pihole:* by host | fields host | sort host"
+      }
+    },
+    "ds_1": {
+      "type": "ds.search",
+      "name": "Total queries",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" | stats sum(pihole_query_count) as queries"
+      }
+    },
+    "ds_2": {
+      "type": "ds.search",
+      "name": "Blocked queries",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" | stats sum(pihole_blocked_count) as blocked"
+      }
+    },
+    "ds_3": {
+      "type": "ds.search",
+      "name": "Percent blocked",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" | stats sum(pihole_query_count) as q sum(pihole_blocked_count) as b | eval percent_blocked=round(100*b/q,1) | fields percent_blocked"
+      }
+    },
+    "ds_4": {
+      "type": "ds.search",
+      "name": "Active clients",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" pihole_query_count=1 | stats dc(src) as clients"
+      }
+    },
+    "ds_5": {
+      "type": "ds.search",
+      "name": "Unique domains",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" pihole_query_count=1 | stats dc(query) as domains"
+      }
+    },
+    "ds_6": {
+      "type": "ds.search",
+      "name": "Domains on blocklists",
+      "options": {
+        "query": "`pihole_index` sourcetype=pihole:api:summary host=\"$host$\" | stats latest(gravity.domains_being_blocked) as g by host | stats sum(g) as domains_on_blocklists"
+      }
+    },
+    "ds_7": {
+      "type": "ds.search",
+      "name": "Queries over time (allowed vs blocked)",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" pihole_query_count=1 OR pihole_blocked_count=1 | eval result=if(pihole_blocked_count=1, \"blocked\", \"allowed\") | timechart sum(pihole_query_count) as total sum(pihole_blocked_count) as blocked | eval allowed=total-blocked | fields _time allowed blocked"
+      }
+    },
+    "ds_8": {
+      "type": "ds.search",
+      "name": "Query types",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" pihole_query_count=1 | stats count by record_type | sort - count"
+      }
+    },
+    "ds_9": {
+      "type": "ds.search",
+      "name": "Top permitted domains",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" pihole_query_count=1 pihole_blocked_count=0 | stats count as queries dc(src) as clients by query | sort - queries | head 15"
+      }
+    },
+    "ds_10": {
+      "type": "ds.search",
+      "name": "Top blocked domains",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" pihole_blocked_count=1 | stats count as blocked dc(src) as clients by query | sort - blocked | head 15"
+      }
+    },
+    "ds_11": {
+      "type": "ds.search",
+      "name": "Top clients",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" pihole_query_count=1 | stats sum(pihole_query_count) as queries sum(pihole_blocked_count) as blocked latest(src_name) as name by src | eval percent_blocked=round(100*blocked/queries,1) | sort - queries | head 15"
+      }
+    },
+    "ds_12": {
+      "type": "ds.search",
+      "name": "Query status (API)",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" sourcetype=pihole:api:query | stats count by pihole_status_effective | rename pihole_status_effective as pihole_status | sort - count"
+      }
+    },
+    "ds_13": {
+      "type": "ds.search",
+      "name": "Reply codes",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" message_type=Response | stats count by reply_code | sort - count"
+      }
+    },
+    "ds_14": {
+      "type": "ds.search",
+      "name": "Upstream servers",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" upstream=* upstream!=null | stats count by upstream | sort - count"
+      }
+    },
+    "ds_15": {
+      "type": "ds.search",
+      "name": "Average response time of forwarded queries (ms)",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" pihole_status=FORWARDED response_time>0 | eval response_ms=response_time*1000 | timechart avg(response_ms) as avg_ms perc95(response_ms) as p95_ms"
+      }
+    },
+    "ds_16": {
+      "type": "ds.search",
+      "name": "Queries per Pi-hole server",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" | timechart sum(pihole_query_count) by host"
+      }
+    }
+  },
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.singlevalue",
+      "title": "Total queries",
+      "dataSources": {
+        "primary": "ds_1"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_2": {
+      "type": "splunk.singlevalue",
+      "title": "Blocked queries",
+      "dataSources": {
+        "primary": "ds_2"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_3": {
+      "type": "splunk.singlevalue",
+      "title": "Percent blocked",
+      "dataSources": {
+        "primary": "ds_3"
+      },
+      "options": {
+        "unit": "%",
+        "numberPrecision": 1
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_4": {
+      "type": "splunk.singlevalue",
+      "title": "Active clients",
+      "dataSources": {
+        "primary": "ds_4"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_5": {
+      "type": "splunk.singlevalue",
+      "title": "Unique domains",
+      "dataSources": {
+        "primary": "ds_5"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_6": {
+      "type": "splunk.singlevalue",
+      "title": "Domains on blocklists",
+      "dataSources": {
+        "primary": "ds_6"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_7": {
+      "type": "splunk.area",
+      "title": "Queries over time (allowed vs blocked)",
+      "dataSources": {
+        "primary": "ds_7"
+      },
+      "options": {
+        "stackMode": "stacked",
+        "legendDisplay": "bottom",
+        "seriesColorsByField": {
+          "allowed": "#1c8a5e",
+          "blocked": "#d41f1f"
+        }
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_8": {
+      "type": "splunk.pie",
+      "title": "Query types",
+      "dataSources": {
+        "primary": "ds_8"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToDashboard",
+          "options": {
+            "app": "pihole6_app",
+            "dashboard": "pihole_query_explorer",
+            "newTab": false,
+            "tokens": [
+              {
+                "token": "global_time.earliest",
+                "value": "$global_time.earliest$"
+              },
+              {
+                "token": "global_time.latest",
+                "value": "$global_time.latest$"
+              },
+              {
+                "token": "host",
+                "value": "$host$"
+              },
+              {
+                "token": "rtype",
+                "value": "row.record_type.value"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "viz_9": {
+      "type": "splunk.table",
+      "title": "Top permitted domains",
+      "dataSources": {
+        "primary": "ds_9"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToDashboard",
+          "options": {
+            "app": "pihole6_app",
+            "dashboard": "pihole_query_explorer",
+            "newTab": false,
+            "tokens": [
+              {
+                "token": "global_time.earliest",
+                "value": "$global_time.earliest$"
+              },
+              {
+                "token": "global_time.latest",
+                "value": "$global_time.latest$"
+              },
+              {
+                "token": "host",
+                "value": "$host$"
+              },
+              {
+                "token": "domain",
+                "value": "row.query.value"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "viz_10": {
+      "type": "splunk.table",
+      "title": "Top blocked domains",
+      "dataSources": {
+        "primary": "ds_10"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToDashboard",
+          "options": {
+            "app": "pihole6_app",
+            "dashboard": "pihole_query_explorer",
+            "newTab": false,
+            "tokens": [
+              {
+                "token": "global_time.earliest",
+                "value": "$global_time.earliest$"
+              },
+              {
+                "token": "global_time.latest",
+                "value": "$global_time.latest$"
+              },
+              {
+                "token": "host",
+                "value": "$host$"
+              },
+              {
+                "token": "domain",
+                "value": "row.query.value"
+              },
+              {
+                "token": "action",
+                "value": "blocked"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "viz_11": {
+      "type": "splunk.table",
+      "title": "Top clients",
+      "dataSources": {
+        "primary": "ds_11"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToDashboard",
+          "options": {
+            "app": "pihole6_app",
+            "dashboard": "pihole_client_activity",
+            "newTab": false,
+            "tokens": [
+              {
+                "token": "global_time.earliest",
+                "value": "$global_time.earliest$"
+              },
+              {
+                "token": "global_time.latest",
+                "value": "$global_time.latest$"
+              },
+              {
+                "token": "host",
+                "value": "$host$"
+              },
+              {
+                "token": "src",
+                "value": "row.src.value"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "viz_12": {
+      "type": "splunk.bar",
+      "title": "Query status (API)",
+      "dataSources": {
+        "primary": "ds_12"
+      },
+      "options": {
+        "legendDisplay": "off"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToDashboard",
+          "options": {
+            "app": "pihole6_app",
+            "dashboard": "pihole_query_explorer",
+            "newTab": false,
+            "tokens": [
+              {
+                "token": "global_time.earliest",
+                "value": "$global_time.earliest$"
+              },
+              {
+                "token": "global_time.latest",
+                "value": "$global_time.latest$"
+              },
+              {
+                "token": "host",
+                "value": "$host$"
+              },
+              {
+                "token": "status",
+                "value": "row.pihole_status.value"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "viz_13": {
+      "type": "splunk.bar",
+      "title": "Reply codes",
+      "dataSources": {
+        "primary": "ds_13"
+      },
+      "options": {
+        "legendDisplay": "off"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToDashboard",
+          "options": {
+            "app": "pihole6_app",
+            "dashboard": "pihole_query_explorer",
+            "newTab": false,
+            "tokens": [
+              {
+                "token": "global_time.earliest",
+                "value": "$global_time.earliest$"
+              },
+              {
+                "token": "global_time.latest",
+                "value": "$global_time.latest$"
+              },
+              {
+                "token": "host",
+                "value": "$host$"
+              },
+              {
+                "token": "reply",
+                "value": "row.reply_code.value"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "viz_14": {
+      "type": "splunk.pie",
+      "title": "Upstream servers",
+      "dataSources": {
+        "primary": "ds_14"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_15": {
+      "type": "splunk.line",
+      "title": "Average response time of forwarded queries (ms)",
+      "dataSources": {
+        "primary": "ds_15"
+      },
+      "options": {
+        "legendDisplay": "bottom"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_16": {
+      "type": "splunk.line",
+      "title": "Queries per Pi-hole server",
+      "dataSources": {
+        "primary": "ds_16"
+      },
+      "options": {
+        "legendDisplay": "bottom"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    }
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "earliest": "$global_time.earliest$",
+            "latest": "$global_time.latest$"
+          }
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "grid",
+    "options": {
+      "width": 1440,
+      "height": 1470
+    },
+    "structure": [
+      {
+        "item": "viz_1",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "w": 240,
+          "h": 130
+        }
+      },
+      {
+        "item": "viz_2",
+        "type": "block",
+        "position": {
+          "x": 240,
+          "y": 0,
+          "w": 240,
+          "h": 130
+        }
+      },
+      {
+        "item": "viz_3",
+        "type": "block",
+        "position": {
+          "x": 480,
+          "y": 0,
+          "w": 240,
+          "h": 130
+        }
+      },
+      {
+        "item": "viz_4",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 0,
+          "w": 240,
+          "h": 130
+        }
+      },
+      {
+        "item": "viz_5",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 0,
+          "w": 240,
+          "h": 130
+        }
+      },
+      {
+        "item": "viz_6",
+        "type": "block",
+        "position": {
+          "x": 1200,
+          "y": 0,
+          "w": 240,
+          "h": 130
+        }
+      },
+      {
+        "item": "viz_7",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 130,
+          "w": 936,
+          "h": 320
+        }
+      },
+      {
+        "item": "viz_8",
+        "type": "block",
+        "position": {
+          "x": 936,
+          "y": 130,
+          "w": 504,
+          "h": 320
+        }
+      },
+      {
+        "item": "viz_9",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 450,
+          "w": 480,
+          "h": 420
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 480,
+          "y": 450,
+          "w": 480,
+          "h": 420
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 450,
+          "w": 480,
+          "h": 420
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 870,
+          "w": 480,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 480,
+          "y": 870,
+          "w": 480,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 870,
+          "w": 480,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 1170,
+          "w": 720,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_16",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 1170,
+          "w": 720,
+          "h": 300
+        }
+      }
+    ],
+    "globalInputs": [
+      "input_time",
+      "input_host"
+    ]
+  }
+}
+  ]]></definition>
+  <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+  ]]></meta>
+</dashboard>

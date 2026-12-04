@@ -1,0 +1,494 @@
+<dashboard version="2" theme="light">
+  <label>Client Activity</label>
+  <description>Behaviour of a single client: what it resolves, what gets blocked and when.</description>
+  <definition><![CDATA[
+{
+  "title": "Client Activity",
+  "description": "Behaviour of a single client: what it resolves, what gets blocked and when.",
+  "inputs": {
+    "input_time": {
+      "type": "input.timerange",
+      "title": "Time range",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      }
+    },
+    "input_host": {
+      "type": "input.dropdown",
+      "title": "Pi-hole server",
+      "options": {
+        "items": ">frame(label, value) | prepend(formattedStatics) | objects()",
+        "token": "host",
+        "defaultValue": "*"
+      },
+      "dataSources": {
+        "primary": "ds_hosts"
+      },
+      "context": {
+        "formattedConfig": {
+          "number": {
+            "prefix": ""
+          }
+        },
+        "formattedStatics": ">statics | formatByType(formattedConfig)",
+        "statics": [
+          [
+            "All"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "label": ">primary | seriesByName(\"host\") | renameSeries(\"label\") | formatByType(formattedConfig)",
+        "value": ">primary | seriesByName(\"host\") | renameSeries(\"value\") | formatByType(formattedConfig)"
+      }
+    },
+    "input_src": {
+      "type": "input.dropdown",
+      "title": "Client",
+      "options": {
+        "items": ">frame(label, value) | prepend(formattedStatics) | objects()",
+        "token": "src",
+        "defaultValue": "*"
+      },
+      "dataSources": {
+        "primary": "ds_clients"
+      },
+      "context": {
+        "formattedConfig": {
+          "number": {
+            "prefix": ""
+          }
+        },
+        "formattedStatics": ">statics | formatByType(formattedConfig)",
+        "statics": [
+          [
+            "All"
+          ],
+          [
+            "*"
+          ]
+        ],
+        "label": ">primary | seriesByName(\"src\") | renameSeries(\"label\") | formatByType(formattedConfig)",
+        "value": ">primary | seriesByName(\"src\") | renameSeries(\"value\") | formatByType(formattedConfig)"
+      }
+    }
+  },
+  "dataSources": {
+    "ds_hosts": {
+      "type": "ds.search",
+      "name": "Pi-hole hosts",
+      "options": {
+        "query": "| tstats count where `pihole_index` sourcetype=pihole:* by host | fields host | sort host"
+      }
+    },
+    "ds_clients": {
+      "type": "ds.search",
+      "name": "clients",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" pihole_query_count=1 | stats count by src | sort - count | head 500 | fields src",
+        "queryParameters": {
+          "earliest": "$global_time.earliest$",
+          "latest": "$global_time.latest$"
+        }
+      }
+    },
+    "ds_1": {
+      "type": "ds.search",
+      "name": "Queries",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" src=\"$src$\" | stats sum(pihole_query_count) as queries"
+      }
+    },
+    "ds_2": {
+      "type": "ds.search",
+      "name": "Blocked",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" src=\"$src$\" | stats sum(pihole_blocked_count) as blocked"
+      }
+    },
+    "ds_3": {
+      "type": "ds.search",
+      "name": "Unique domains",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" src=\"$src$\" pihole_query_count=1 | stats dc(query) as domains"
+      }
+    },
+    "ds_4": {
+      "type": "ds.search",
+      "name": "Hostname",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" src=\"$src$\" | stats latest(src_name) as name | fillnull value=\"-\" name"
+      }
+    },
+    "ds_5": {
+      "type": "ds.search",
+      "name": "Activity",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" src=\"$src$\" pihole_query_count=1 OR pihole_blocked_count=1 | timechart sum(pihole_query_count) as total sum(pihole_blocked_count) as blocked | eval allowed=total-blocked | fields _time allowed blocked"
+      }
+    },
+    "ds_6": {
+      "type": "ds.search",
+      "name": "Top domains",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" src=\"$src$\" pihole_query_count=1 | stats count by query | sort - count | head 20"
+      }
+    },
+    "ds_7": {
+      "type": "ds.search",
+      "name": "Blocked domains",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" src=\"$src$\" pihole_blocked_count=1 | stats count latest(pihole_status) as status by query | sort - count | head 20"
+      }
+    },
+    "ds_8": {
+      "type": "ds.search",
+      "name": "Domains first seen in this time range",
+      "options": {
+        "query": "`pihole_dns` host=\"$host$\" src=\"$src$\" pihole_query_count=1 | stats min(_time) as first_seen count by query | sort - first_seen | head 20 | eval first_seen=strftime(first_seen, \"%F %T\")"
+      }
+    }
+  },
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.singlevalue",
+      "title": "Queries",
+      "dataSources": {
+        "primary": "ds_1"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_2": {
+      "type": "splunk.singlevalue",
+      "title": "Blocked",
+      "dataSources": {
+        "primary": "ds_2"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_3": {
+      "type": "splunk.singlevalue",
+      "title": "Unique domains",
+      "dataSources": {
+        "primary": "ds_3"
+      },
+      "options": {
+        "numberPrecision": 0
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_4": {
+      "type": "splunk.singlevalue",
+      "title": "Hostname",
+      "dataSources": {
+        "primary": "ds_4"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_5": {
+      "type": "splunk.area",
+      "title": "Activity",
+      "dataSources": {
+        "primary": "ds_5"
+      },
+      "options": {
+        "stackMode": "stacked",
+        "legendDisplay": "bottom",
+        "seriesColorsByField": {
+          "allowed": "#1c8a5e",
+          "blocked": "#d41f1f"
+        }
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToSearch",
+          "options": {
+            "type": "auto",
+            "newTab": true
+          }
+        }
+      ]
+    },
+    "viz_6": {
+      "type": "splunk.table",
+      "title": "Top domains",
+      "dataSources": {
+        "primary": "ds_6"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToDashboard",
+          "options": {
+            "app": "pihole6_app",
+            "dashboard": "pihole_query_explorer",
+            "newTab": false,
+            "tokens": [
+              {
+                "token": "global_time.earliest",
+                "value": "$global_time.earliest$"
+              },
+              {
+                "token": "global_time.latest",
+                "value": "$global_time.latest$"
+              },
+              {
+                "token": "host",
+                "value": "$host$"
+              },
+              {
+                "token": "domain",
+                "value": "row.query.value"
+              },
+              {
+                "token": "client",
+                "value": "$src$"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "viz_7": {
+      "type": "splunk.table",
+      "title": "Blocked domains",
+      "dataSources": {
+        "primary": "ds_7"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToDashboard",
+          "options": {
+            "app": "pihole6_app",
+            "dashboard": "pihole_query_explorer",
+            "newTab": false,
+            "tokens": [
+              {
+                "token": "global_time.earliest",
+                "value": "$global_time.earliest$"
+              },
+              {
+                "token": "global_time.latest",
+                "value": "$global_time.latest$"
+              },
+              {
+                "token": "host",
+                "value": "$host$"
+              },
+              {
+                "token": "domain",
+                "value": "row.query.value"
+              },
+              {
+                "token": "client",
+                "value": "$src$"
+              },
+              {
+                "token": "action",
+                "value": "blocked"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "viz_8": {
+      "type": "splunk.table",
+      "title": "Domains first seen in this time range",
+      "dataSources": {
+        "primary": "ds_8"
+      },
+      "options": {
+        "count": 10
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.linkToDashboard",
+          "options": {
+            "app": "pihole6_app",
+            "dashboard": "pihole_query_explorer",
+            "newTab": false,
+            "tokens": [
+              {
+                "token": "global_time.earliest",
+                "value": "$global_time.earliest$"
+              },
+              {
+                "token": "global_time.latest",
+                "value": "$global_time.latest$"
+              },
+              {
+                "token": "host",
+                "value": "$host$"
+              },
+              {
+                "token": "domain",
+                "value": "row.query.value"
+              },
+              {
+                "token": "client",
+                "value": "$src$"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "earliest": "$global_time.earliest$",
+            "latest": "$global_time.latest$"
+          }
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "grid",
+    "options": {
+      "width": 1440,
+      "height": 820
+    },
+    "structure": [
+      {
+        "item": "viz_1",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 120
+        }
+      },
+      {
+        "item": "viz_2",
+        "type": "block",
+        "position": {
+          "x": 360,
+          "y": 0,
+          "w": 360,
+          "h": 120
+        }
+      },
+      {
+        "item": "viz_3",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 0,
+          "w": 360,
+          "h": 120
+        }
+      },
+      {
+        "item": "viz_4",
+        "type": "block",
+        "position": {
+          "x": 1080,
+          "y": 0,
+          "w": 360,
+          "h": 120
+        }
+      },
+      {
+        "item": "viz_5",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 120,
+          "w": 1440,
+          "h": 260
+        }
+      },
+      {
+        "item": "viz_6",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 380,
+          "w": 480,
+          "h": 440
+        }
+      },
+      {
+        "item": "viz_7",
+        "type": "block",
+        "position": {
+          "x": 480,
+          "y": 380,
+          "w": 480,
+          "h": 440
+        }
+      },
+      {
+        "item": "viz_8",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 380,
+          "w": 480,
+          "h": 440
+        }
+      }
+    ],
+    "globalInputs": [
+      "input_time",
+      "input_host",
+      "input_src"
+    ]
+  }
+}
+  ]]></definition>
+  <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+  ]]></meta>
+</dashboard>

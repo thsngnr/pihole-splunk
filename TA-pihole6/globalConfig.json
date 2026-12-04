@@ -1,0 +1,404 @@
+{
+    "pages": {
+        "configuration": {
+            "title": "Configuration",
+            "description": "Configure the Pi-hole v6 servers that this add-on collects from.",
+            "tabs": [
+                {
+                    "name": "account",
+                    "title": "Pi-hole Servers",
+                    "table": {
+                        "actions": [
+                            "edit",
+                            "delete",
+                            "clone"
+                        ],
+                        "header": [
+                            {
+                                "label": "Name",
+                                "field": "name"
+                            },
+                            {
+                                "label": "URL",
+                                "field": "url"
+                            },
+                            {
+                                "label": "Splunk host",
+                                "field": "splunk_host"
+                            },
+                            {
+                                "label": "Verify TLS",
+                                "field": "verify_ssl"
+                            }
+                        ]
+                    },
+                    "entity": [
+                        {
+                            "type": "text",
+                            "label": "Name",
+                            "field": "name",
+                            "help": "A unique name for this Pi-hole server.",
+                            "required": true,
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "Name must begin with a letter and consist exclusively of alphanumeric characters and underscores.",
+                                    "pattern": "^[a-zA-Z]\\w*$"
+                                },
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Length of the name should be between 1 and 100",
+                                    "minLength": 1,
+                                    "maxLength": 100
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "label": "Pi-hole URL",
+                            "field": "url",
+                            "help": "Base URL of the Pi-hole web server, for example https://pi.hole or http://pihole.example.lan:8080. Do not include /admin or /api.",
+                            "required": true,
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "URL must start with http:// or https://",
+                                    "pattern": "^https?://[^\\s/]+(:\\d+)?/?$"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "label": "App password",
+                            "field": "password",
+                            "help": "Pi-hole application password (Settings > Web interface / API > Configure app password). Leave empty if the Pi-hole has no password. App passwords bypass 2FA.",
+                            "required": false,
+                            "encrypted": true,
+                            "validators": [
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Length of the password should be at most 256",
+                                    "minLength": 0,
+                                    "maxLength": 256
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "label": "Host name in Splunk",
+                            "field": "splunk_host",
+                            "required": false,
+                            "help": "Value for the host field of API events. Use the same name the Pi-hole's log files are indexed with (usually its hostname) so dashboards can combine both. Default: the host part of the URL.",
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "Letters, digits, dot, dash and underscore only",
+                                    "pattern": "^[A-Za-z0-9._-]{0,255}$"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "checkbox",
+                            "label": "Verify TLS certificate",
+                            "field": "verify_ssl",
+                            "help": "Verify the server certificate when using https. Pi-hole ships a self-signed certificate by default.",
+                            "defaultValue": false
+                        },
+                        {
+                            "type": "text",
+                            "label": "Timeout (seconds)",
+                            "field": "timeout",
+                            "defaultValue": "30",
+                            "required": true,
+                            "validators": [
+                                {
+                                    "type": "number",
+                                    "range": [
+                                        1,
+                                        300
+                                    ],
+                                    "errorMsg": "Timeout must be between 1 and 300 seconds"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "loggingTab"
+                }
+            ]
+        },
+        "inputs": {
+            "title": "Inputs",
+            "description": "Collect DNS queries and state from the Pi-hole v6 REST API",
+            "services": [
+                {
+                    "name": "pihole_api",
+                    "title": "Pi-hole API",
+                    "inputHelperModule": "pihole_api_helper",
+                    "entity": [
+                        {
+                            "type": "text",
+                            "label": "Name",
+                            "field": "name",
+                            "help": "A unique name for the data input.",
+                            "required": true,
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "Input Name must begin with a letter and consist exclusively of alphanumeric characters and underscores.",
+                                    "pattern": "^[a-zA-Z]\\w*$"
+                                },
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Length of input name should be between 1 and 100",
+                                    "minLength": 1,
+                                    "maxLength": 100
+                                }
+                            ]
+                        },
+                        {
+                            "type": "singleSelect",
+                            "label": "Pi-hole server",
+                            "field": "account",
+                            "help": "Pi-hole server defined on the Configuration page.",
+                            "required": true,
+                            "options": {
+                                "referenceName": "account"
+                            }
+                        },
+                        {
+                            "type": "multipleSelect",
+                            "label": "Data to collect",
+                            "field": "endpoints",
+                            "help": "Use a separate input with a short interval (60s) for DNS queries and another with a longer interval for the rest.",
+                            "required": true,
+                            "defaultValue": "queries",
+                            "options": {
+                                "delimiter": "|",
+                                "items": [
+                                    {
+                                        "value": "queries",
+                                        "label": "DNS queries (pihole:api:query)"
+                                    },
+                                    {
+                                        "value": "summary",
+                                        "label": "Statistics summary (pihole:api:summary)"
+                                    },
+                                    {
+                                        "value": "upstreams",
+                                        "label": "Upstream servers (pihole:api:upstreams)"
+                                    },
+                                    {
+                                        "value": "system",
+                                        "label": "System, FTL and sensors (pihole:api:system)"
+                                    },
+                                    {
+                                        "value": "info",
+                                        "label": "Versions and host (pihole:api:info)"
+                                    },
+                                    {
+                                        "value": "messages",
+                                        "label": "Diagnosis messages (pihole:api:message)"
+                                    },
+                                    {
+                                        "value": "lists",
+                                        "label": "Lists / adlists (pihole:api:list)"
+                                    },
+                                    {
+                                        "value": "domains",
+                                        "label": "Allow / deny domains and regex (pihole:api:domain)"
+                                    },
+                                    {
+                                        "value": "groups",
+                                        "label": "Groups (pihole:api:group)"
+                                    },
+                                    {
+                                        "value": "clients",
+                                        "label": "Configured clients (pihole:api:client)"
+                                    },
+                                    {
+                                        "value": "dhcp",
+                                        "label": "DHCP leases (pihole:api:dhcp)"
+                                    },
+                                    {
+                                        "value": "devices",
+                                        "label": "Network devices (pihole:api:device)"
+                                    },
+                                    {
+                                        "value": "blocking",
+                                        "label": "Blocking status (pihole:api:blocking)"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "type": "interval",
+                            "label": "Interval",
+                            "field": "interval",
+                            "defaultValue": "60",
+                            "help": "Collection interval in seconds.",
+                            "required": true,
+                            "options": {
+                                "range": [
+                                    10,
+                                    86400
+                                ]
+                            }
+                        },
+                        {
+                            "type": "index",
+                            "label": "Index",
+                            "field": "index",
+                            "defaultValue": "default",
+                            "required": true
+                        },
+                        {
+                            "type": "text",
+                            "label": "Initial backfill (seconds)",
+                            "field": "backfill",
+                            "defaultValue": "3600",
+                            "help": "On the first run, how far back to read DNS queries. Pi-hole keeps 24 hours in memory by default.",
+                            "required": false,
+                            "validators": [
+                                {
+                                    "type": "number",
+                                    "range": [
+                                        0,
+                                        31536000
+                                    ],
+                                    "errorMsg": "Must be between 0 and 31536000"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "label": "Query settle delay (seconds)",
+                            "field": "lag",
+                            "defaultValue": "10",
+                            "help": "Only collect queries older than this, so that their reply is complete.",
+                            "required": false,
+                            "validators": [
+                                {
+                                    "type": "number",
+                                    "range": [
+                                        0,
+                                        600
+                                    ],
+                                    "errorMsg": "Must be between 0 and 600"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "label": "Page size",
+                            "field": "page_size",
+                            "defaultValue": "1000",
+                            "help": "Number of queries requested per API call.",
+                            "required": false,
+                            "validators": [
+                                {
+                                    "type": "number",
+                                    "range": [
+                                        10,
+                                        100000
+                                    ],
+                                    "errorMsg": "Must be between 10 and 100000"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "table": {
+                "actions": [
+                    "edit",
+                    "delete",
+                    "clone"
+                ],
+                "header": [
+                    {
+                        "label": "Name",
+                        "field": "name"
+                    },
+                    {
+                        "label": "Pi-hole server",
+                        "field": "account"
+                    },
+                    {
+                        "label": "Data",
+                        "field": "endpoints"
+                    },
+                    {
+                        "label": "Interval",
+                        "field": "interval"
+                    },
+                    {
+                        "label": "Index",
+                        "field": "index"
+                    },
+                    {
+                        "label": "Status",
+                        "field": "disabled"
+                    }
+                ],
+                "moreInfo": [
+                    {
+                        "label": "Name",
+                        "field": "name"
+                    },
+                    {
+                        "label": "Pi-hole server",
+                        "field": "account"
+                    },
+                    {
+                        "label": "Data",
+                        "field": "endpoints"
+                    },
+                    {
+                        "label": "Interval",
+                        "field": "interval"
+                    },
+                    {
+                        "label": "Index",
+                        "field": "index"
+                    },
+                    {
+                        "label": "Initial backfill",
+                        "field": "backfill"
+                    },
+                    {
+                        "label": "Settle delay",
+                        "field": "lag"
+                    },
+                    {
+                        "label": "Page size",
+                        "field": "page_size"
+                    },
+                    {
+                        "label": "Status",
+                        "field": "disabled",
+                        "mapping": {
+                            "true": "Inactive",
+                            "false": "Active"
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "meta": {
+        "name": "TA-pihole6",
+        "restRoot": "TA_pihole6",
+        "version": "1.1.0",
+        "displayName": "Pi-hole Technology Add-on for Splunk",
+        "schemaVersion": "0.0.10",
+        "supportedThemes": [
+            "light",
+            "dark"
+        ],
+        "supportedPythonVersion": [
+            "3.13"
+        ]
+    }
+}
